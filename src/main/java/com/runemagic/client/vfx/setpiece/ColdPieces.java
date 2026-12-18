@@ -161,7 +161,9 @@ final class ColdPieces {
                     Sky.circle(s, s.feet, 12, 26, 90);
                     for (int i = 0; i < 3; i++) {
                         VfxMesh coil = s.mesh(VfxMesh.Shape.TORUS, s.feet.add(0, 0.5 + i * 1.1, 0), 3.4 - i * 0.6, 0,
-                                VfxTextures.PLASMA_BALL, 0xC8C0FF, 70);
+                                VfxTextures.PLASMA_BALL, 0x9CC0FF, 70);
+                        coil.additive = false;
+                        coil.alpha = 0.72f;
                         coil.spin = (i % 2 == 0 ? 9 : -12) + i * 3;
                         coil.growTicks = 8 + i * 3;
                     }
@@ -182,7 +184,7 @@ final class ColdPieces {
                             }
                         });
                     }
-                    s.flash(head, 6, 0xFFFFFF, 0.9, 8);
+                    s.flash(head, 5, s.tone.rgb(), 0.52, 5);
                     s.stain(s.on(at), 6, VfxTextures.LICHTENBERG, 0xB8B4FF, 6);
                 })
                 .echo((s, at) -> {
