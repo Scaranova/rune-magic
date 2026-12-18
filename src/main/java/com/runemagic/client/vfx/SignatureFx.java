@@ -91,12 +91,11 @@ final class SignatureFx {
         if (start.distanceToSqr(end) < 0.25 && !shape.equals("sphere")) return;
         switch (shape) {
             case "line" -> {
-                if (e.stat("width", 1) >= 1.5) furrow(ctx, layers, start, end, (float) Math.min(3, e.stat("width", 1)));
                 if (element.equals("storm")) {
                     // a rail is long and doubly charged: Lightning Lance also reaches far, with a single storm rune
                     int storms = e.elements().stream().filter(el -> path(el.id()).equals("storm")).mapToInt(FxEffect.Element::count).sum();
                     if (storms >= 2 && e.stat("range", 12) >= 22) rail(ctx, start, end, rgb);
-                    else lance(ctx, start, end, rgb);
+                    else lance(ctx, start, end, rgb, p.element().rpm(), p.cw());
                 }
             }
             case "sphere" -> {
@@ -150,32 +149,27 @@ final class SignatureFx {
         return d;
     }
 
-    private static List<Vec3> helix(Vec3 from, Vec3 to, double radius, double turns, double phase) {
-        ShapeFx.Frame f = ShapeFx.Frame.of(to.subtract(from));
-        int n = (int) Math.max(12, Math.min(96, from.distanceTo(to) * 5));
-        List<Vec3> pts = new ArrayList<>(n + 1);
-        for (int i = 0; i <= n; i++) {
-            double t = i / (double) n, a = phase + t * turns * Math.PI * 2;
-            pts.add(from.lerp(to, t).add(f.right().scale(Math.cos(a) * radius)).add(f.up().scale(Math.sin(a) * radius)));
-        }
-        return pts;
-    }
-
-    /** A short storm beam: a solid spear wound by two tight arcs, a three-circle barrel, a lichtenberg burn at the end. */
-    private static void lance(FxContext ctx, Vec3 from, Vec3 to, int rgb) {
+    /** The narrow core and scrolling teeth come from ShapeFx.line. Wind a pair of blue conductors round them. */
+    private static void lance(FxContext ctx, Vec3 from, Vec3 to, int rgb, double rpm, boolean cw) {
         Vec3 dir = to.subtract(from).normalize();
-        double turns = from.distanceTo(to) / 6;
-        ribbon(List.of(from, to), 0.34f, 16, VfxTextures.BEAM_CORE, 0xFFFFFF, true, 1);
+        double spin = Math.toRadians(FxMath.glyphDegPerSecond(rpm) / 20) * (cw ? 1 : -1);
         for (int i = 0; i < 2; i++) {
             double phase = Math.PI * i;
-            VfxRibbon r = ribbon(helix(from, to, 0.32, turns, phase), 0.08f, 16, VfxTextures.WHITE, rgb, true, 1);
-            r.flicker = true;
-            r.onTick = x -> x.points = helix(from, to, 0.32, turns, phase + x.age * 0.7);
+            VfxRibbon wire = new VfxRibbon(FxGeom.winding(from, to, phase), 0.12f, 14);
+            wire.ramp = new int[]{FxLook.STORM[2], FxLook.STORM[3]};
+            wire.additive = false;
+            wire.taper(1, 0.3f);
+            wire.flicker = true;
+            wire.growTicks = 2;
+            wire.fadeTicks = 6;
+            wire.onTick = r -> r.points = FxGeom.winding(from, to, phase + r.age * spin);
+            ctx.add(wire, false);
         }
         for (int i = 0; i < 3; i++) {
             float half = 0.75f - 0.17f * i;
-            VfxDecal ring = standing(from.add(dir.scale(0.35 + 0.75 * i)), dir, half, VfxTextures.GLYPH_BRASS, 0xFFFFFF, 14, false);
-            ring.spin = i % 2 == 0 ? 16 : -16;
+            double offset = Math.min(0.35 + 0.75 * i, from.distanceTo(to) * (i + 1) / 4);
+            VfxDecal ring = standing(from.add(dir.scale(offset)), dir, half, VfxTextures.GLYPH_BRASS, 0xFFFFFF, 14, false);
+            ring.spin = (float) Math.toDegrees(spin) * (i % 2 == 0 ? 1 : -1);
         }
         Vec3 g = FxContext.ground(to, 4);
         if (g != null) mark(g.add(0, 0.05, 0), 3f, VfxTextures.LICHTENBERG, 0xD8F6FF, 40, true);
@@ -183,18 +177,38 @@ final class SignatureFx {
         ctx.ring(to, dir, 1.4f, false, rgb, true, 7, 0.9f);
     }
 
-    /** A long storm rail: two straight tracks with brass ties, pulses running down them, a ball of lightning at the end. */
+    /** A long storm rail: twin conductors with brass braces and a pulse running to the end. */
     private static void rail(FxContext ctx, Vec3 from, Vec3 to, int rgb) {
         Vec3 dir = to.subtract(from).normalize();
         double len = from.distanceTo(to);
-        Vec3 side = ShapeFx.Frame.of(dir).right().scale(0.65);
-        for (int k = -1; k <= 1; k += 2) {
-            Vec3 off = side.scale(k);
-            ribbon(List.of(from.add(off), to.add(off)), 0.16f, 26, VfxTextures.BEAM_CORE, 0xFFFFFF, true, 1).growTicks = 4;
+        // Taper into the wand and the terminal. The brass braces disengage before the tracks.
+        Vec3 side = ShapeFx.Frame.of(dir).right().scale(Math.min(0.54, len * 0.12));
+        int spans = Math.clamp((int) Math.ceil(len / 2.8), 3, 10);
+        List<Vec3> left = new ArrayList<>(), right = new ArrayList<>();
+        for (int i = 0; i <= spans; i++) {
+            double t = (double) i / spans;
+            Vec3 mid = from.lerp(to, t);
+            Vec3 off = i == 0 || i == spans ? Vec3.ZERO : side.scale(0.7 + 0.3 * Math.sin(Math.PI * t));
+            left.add(mid.subtract(off));
+            right.add(mid.add(off));
         }
-        for (double d = 1.2; d < len; d += 1.6) {
-            Vec3 at = from.add(dir.scale(d));
-            ribbon(List.of(at.subtract(side.scale(1.35)), at.add(side.scale(1.35))), 0.2f, 24, VfxTextures.WHITE, BRASS, false, 1);
+        for (List<Vec3> track : List.of(left, right)) {
+            VfxRibbon wire = new VfxRibbon(track, 0.14f, 18);
+            wire.sprite = VfxTextures.BEAM_CORE;
+            wire.ramp = new int[]{rgb, FxLook.STORM[3]};
+            wire.additive = false;
+            wire.growTicks = 2;
+            wire.fadeTicks = 9;
+            ctx.add(wire, false);
+        }
+        for (int i = 1; i < spans; i++) {
+            Vec3 nose = left.get(i).lerp(right.get(i), 0.5).add(dir.scale(Math.min(0.4, len / spans * 0.4)));
+            VfxRibbon brace = new VfxRibbon(List.of(left.get(i), nose, right.get(i)), 0.1f, 7 + i / 2);
+            brace.ramp = new int[]{0xFFE9A3, BRASS, 0xB3802F};
+            brace.additive = false;
+            brace.growTicks = 2;
+            brace.fadeTicks = 5;
+            ctx.add(brace, false);
         }
         VfxRenderer.add(VfxEmitter.of(age -> {
             if (age % 3 == 0) {
@@ -219,41 +233,25 @@ final class SignatureFx {
     }
 
     /** A wide beam: a seam torn along the ground under it, the other element rolling inside, then burning. */
-    private static void furrow(FxContext ctx, List<ShapeFx.Layer> layers, Vec3 from, Vec3 to, float width) {
-        List<Vec3> pts = new ArrayList<>();
-        int n = (int) Math.max(4, Math.min(24, from.distanceTo(to)));
-        for (int i = 0; i <= n; i++) {
-            Vec3 at = from.lerp(to, i / (double) n);
-            Vec3 g = FxContext.ground(at, 5);
-            if (g != null) pts.add(g.add(0, 0.06, 0));
-        }
-        if (pts.size() < 2) return;
+    static void furrow(FxContext ctx, List<ShapeFx.Layer> layers, Vec3 from, Vec3 to, float width) {
+        if (ctx.beauty <= 0) return;
+        Vec3 dir = to.subtract(from);
+        double lengthSq = dir.x * dir.x + dir.z * dir.z;
+        if (lengthSq < 0.01) return;
+        int strips = Math.min(ctx.beauty < 0.75 ? 24 : 48, ctx.pools.furrowStrips());
+        if (strips < 4) return;
+        GroundTrace trace = new GroundTrace(GroundTrace.Kind.FURROW, strips, (x, z) -> {
+            double t = FxMath.clamp01(((x - from.x) * dir.x + (z - from.z) * dir.z) / lengthSq);
+            Vec3 g = FxContext.ground(new Vec3(x, from.y + dir.y * t, z), 5);
+            return g == null ? Double.NaN : g.y;
+        });
+        trace.furrow(ctx.seed, new GroundTrace.Point(from.x, from.z), new GroundTrace.Point(to.x, to.z), width);
         boolean voids = has(layers, "void"), fire = has(layers, "fire");
         int seam = voids ? VIOLET : ShapeFx.primary(layers).look().tint();
-        ribbon(pts, width * 0.7f, 46, VfxTextures.RIFT_SEAM, seam, false, 0.95f).growTicks = 5;
-        ShapeFx.Frame f = ShapeFx.Frame.of(to.subtract(from));
-        for (int side = -1; side <= 1; side += 2) {
-            Vec3 off = f.right().scale(width * 0.45 * side);
-            ribbon(pts.stream().map(v -> v.add(off)).toList(), 0.12f, 40, VfxTextures.BEAM_CORE, fire ? 0xFFB040 : PALE_VIOLET, true, 0.9f).growTicks = 5;
-        }
-        // the furrow keeps burning after the seam closes: glowing cracks along the line, not a dark stain
-        if (fire) {
-            VfxRibbon ember = ribbon(pts, width * 0.45f, 70, VfxTextures.RIFT_SEAM, 0xFF7020, true, 0.9f);
-            ember.facing = VfxRibbon.Facing.GROUND;
-            ember.flicker = true;
-            ember.growTicks = 5;
-            ember.fadeTicks = 24;
-            for (int i = 0; i < pts.size(); i++) {
-                VfxDecal d = VfxDecal.terrain(pts.get(i), width * 0.85f, VfxTextures.CRACK_WEB, 0xFF8030, 9);
-                d.additive = true;
-                d.alpha = 0.8f;
-                d.holdTicks = 40;
-                d.fadeTicks = 20;
-                d.edgeFade = true;
-                ctx.add(d, false);
-            }
-        }
-        int count = ctx.beauty <= 0 ? 0 : (int) Math.max(2, Math.round(3 * ctx.beauty));
+        if (!ctx.trace(trace, from.lerp(to, 0.5), width, seam, fire ? 0xFF8026 : seam, 5, fire ? 70 : 46, fire ? 26 : 15)) return;
+        List<Vec3> pts = trace.strips.stream().map(p -> new Vec3(p.a().x(), p.y(), p.a().z())).toList();
+        ShapeFx.Frame f = ShapeFx.Frame.of(dir);
+        int count = (int) Math.max(2, Math.round(3 * ctx.beauty));
         VfxRenderer.add(VfxEmitter.of(age -> {
             for (int i = 0; i < count; i++) {
                 Vec3 base = pts.get(ctx.geo.nextInt(pts.size()));
@@ -402,27 +400,29 @@ final class SignatureFx {
         return pts;
     }
 
-    /** A delayed storm sphere: bolts out of the sky and a hard white wave. */
+    /** A delayed storm sphere: a single downstroke followed by a lighter, splayed crown. */
     private static void thunderclap(FxContext ctx, Vec3 at, float radius) {
         float r = Math.min(5, radius);
-        int[] ramp = {0xFFFFFF, 0xBFF0FF, 0x60C8FF};
+        int[] ramp = FxLook.STORM;
         for (int i = 0; i < 7; i++) {
             double a = i * Math.PI * 2 / 6, d = i == 6 ? 0 : r * 0.8;
             Vec3 foot = at.add(Math.cos(a) * d, 0, Math.sin(a) * d);
             Vec3 g = FxContext.ground(foot, 4);
             Vec3 to = g == null ? foot : g;
-            VfxEmitter.later(i % 3, () -> {
-                ctx.arc(to.add((ctx.geo.nextDouble() - 0.5) * 2, 9, (ctx.geo.nextDouble() - 0.5) * 2), to, 96, ramp, 2.2f, 9);
-                ctx.flash(to, 1.2f, 0xBFF0FF, 0.7f, 5);
+            boolean centre = i == 6;
+            VfxEmitter.later(centre ? 0 : 1 + i % 3, () -> {
+                Vec3 high = to.lerp(at, 0.65).add(ctx.geo.nextDouble() - 0.5, 9, ctx.geo.nextDouble() - 0.5);
+                ctx.arc(high, to, 96, ramp, centre ? 2.1f : 1.05f, centre ? 8 : 5);
+                ctx.flash(to, centre ? 1.2f : 0.7f, ramp[2], centre ? 0.55f : 0.32f, 4);
             });
         }
         Vec3 g = FxContext.ground(at, 4);
         if (g != null) {
             mark(g.add(0, 0.07, 0), r, VfxTextures.LICHTENBERG, 0xD8F6FF, 26, true);
-            ctx.ring(g.add(0, 0.1, 0), null, r * 1.4f, false, 0xFFFFFF, true, 9, 1);
+            ctx.ring(g.add(0, 0.1, 0), null, r, false, ramp[2], true, 9, 0.75f);
         }
         ctx.ring(at, HitFx.toCamera(at), r, false, 0xBFF0FF, true, 8, 0.9f);
-        ctx.flash(at, r, 0xD8F6FF, 0.55f, 5);
+        ctx.flash(at, r * 0.65f, ramp[3], 0.32f, 4);
     }
 
     /** A trap glyph dropping into place with a dust ring. */

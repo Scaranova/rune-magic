@@ -111,17 +111,17 @@ final class HeatPieces {
                     for (int i = 0; i < 3; i++) {
                         Vec3 c = s.round(g, 5, i * 2.094);
                         Vec3 from = g.add(Math.cos(i * 2.094) * 3, 26, Math.sin(i * 2.094) * 3);
-                        s.comet(from, c, 5, 0.9, 0xFFFFFF, rgb[i]);
+                        s.comet(from, c, 5, 0.72, rgb[i]);
                         s.gear(c.add(0, 0.1, 0), UP, 4, 60, rgb[i], 3, i % 2 == 0 ? 5 : -5);
                         int colour = rgb[i];
                         s.later(5, () -> {
-                            s.flash(c.add(0, 1.5, 0), 7, colour, 0.9, 9);
+                            s.flash(c.add(0, 1.5, 0), 4.5, colour, 0.55, 6);
                             s.wave(c, 8, colour, 12, 0);
                         });
                     }
                     s.later(5, () -> {
-                        Family.pillar(s, s.round(g, 5, 2.094), 2, 16);
-                        Family.spires(s, s.round(g, 5, 4.188), 3, 9, 4);
+                        vent(s, s.round(g, 5, 2.094), 2, 16);
+                        Family.iceSpires(s, s.round(g, 5, 4.188), 3, 9, 4);
                     });
                 })
                 .echo((s, at) -> {
@@ -129,7 +129,11 @@ final class HeatPieces {
                     for (int i = 0; i < 2; i++) {
                         Vec3 c = s.round(g, 5, i * 2.094 + 1);
                         s.gear(c.add(0, 0.1, 0), UP, 3.5, 40, 0xFFC247, 3, -8);
-                        s.beam(c, c.add(0, 14, 0), 2, 24);
+                        // The void and fire shells echo. The ice remains planted.
+                        int colour = i == 0 ? 0xB070FF : 0xFF7A1E;
+                        var echo = s.ribbon(List.of(c, c.add(0, 7, 0), c.add(0, 14, 0)), 1.5, 24, colour);
+                        echo.taper(1, 0.12f);
+                        echo.alpha = 0.58f;
                     }
                 }));
 
@@ -159,7 +163,7 @@ final class HeatPieces {
                     Vec3 g = s.on(at);
                     for (int i = 0; i < 3; i++) {
                         Vec3 c = s.round(g, 5, i * 2.094);
-                        s.later(i * 3, () -> Family.pillar(s, c, 1, 12));
+                        s.later(i * 3, () -> vent(s, c, 1, 12));
                     }
                 }));
 
@@ -374,6 +378,21 @@ final class HeatPieces {
         roll.growTicks = 18;
         roll.vScroll = 0.04f;
         s.fountain(g.add(0, size, 0), 24, 4, size * 0.4, VfxTextures.SMOKE_PUFF, false, 2, 40, 0.12, 0x4A3A34, 0x8A7A70);
+    }
+
+    /** The hot centre collapses first. A coloured, rising plume survives the overlapping shells. */
+    private static void vent(Show s, Vec3 g, double radius, double height) {
+        List<Vec3> axis = List.of(g, g.add(0, height * 0.45, 0), g.add(0, height, 0));
+        var skin = s.ribbon(axis, 3 + radius * 0.4, 36, 0xFFB040, 0xF2661B, 0x6E2810);
+        skin.tiled(VfxTextures.FLAME_WALL, 0.22f, 0.1f);
+        skin.taper(1, 0.15f);
+        skin.additive = false;
+        skin.growTicks = 5;
+        var core = s.ribbon(axis, 0.95, 14, 0xFFE6A0, 0xFF7A1E);
+        core.taper(1, 0.06f);
+        core.alpha = 0.66f;
+        s.fountain(g, 26, 6, 1.5 + radius * 0.3, VfxTextures.FLAME_LICK, false, 1.3, 26, 0.7,
+                0xFFF0B0, 0xFF7A1E, 0x501000);
     }
 
     private static void breath(Show s, Vec3 mouth, int hot, int body) {

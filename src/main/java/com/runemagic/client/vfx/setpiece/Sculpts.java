@@ -8,7 +8,7 @@ public final class Sculpts {
     /** Length of the axe's haft: its head is struck this far from the grip. */
     static final double AXE_REACH = 6.3;
 
-    private static volatile float[] axe, dragon, jaw;
+    private static volatile float[] axe, dragon, jaw, ribs;
 
     private Sculpts() {
     }
@@ -19,9 +19,26 @@ public final class Sculpts {
             axe();
             dragon();
             jaw();
+            ribs();
         }, "runemagic-sculpts");
         t.setDaemon(true);
         t.start();
+    }
+
+    /** A mirrored pair of ice ribs. One unit either side of the spine, hooked back toward the caster. */
+    static float[] ribs() {
+        if (ribs != null) return ribs;
+        SculptGeom g = new SculptGeom();
+        for (int side : new int[]{-1, 1}) {
+            double[][] curve = {
+                    {side, -0.035, 0}, {side * 0.97, 0.42, 0.04}, {side * 0.78, 0.88, 0.02},
+                    {side * 0.42, 1.17, -0.10}, {side * 0.07, 1.27, -0.34}
+            };
+            // Six flat colour bands make the cold face and the cutting edge read from either side.
+            g.tube(curve, new double[]{0.105, 0.12, 0.087, 0.05, 0.004}, 6, 9, 0.08,
+                    (u, v) -> SculptGeom.mix(u < 0.34 ? 0x4C86C6 : 0x8FD3F4, 0xD8F6FF, v * v));
+        }
+        return ribs = g.vertices();
     }
 
     // ---- the executioner's axe ----

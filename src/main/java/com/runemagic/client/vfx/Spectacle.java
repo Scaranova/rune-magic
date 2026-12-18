@@ -218,6 +218,9 @@ public final class Spectacle {
             Show s = casts.get(fx.seed() - fx.hop());
             if (s != null && fx.reaction().isEmpty()) impact(s, fx, focus);
         } else if (packet instanceof com.runemagic.vfx.FxPillar p) {
+            // A pillar carries its scale even when it arrives before CastFx. An ordinary cast
+            // must never retrigger a previous massive spell's filter and explosion.
+            if (p.scale() != CastFx.MASSIVE) return;
             Show s = recent(p.caster(), kind, packet, focus);
             if (s == null) return;
             double size = p.height() * 0.5 + p.radius() * 2;
@@ -303,7 +306,8 @@ public final class Spectacle {
             SetPieces.echo(s, at);
         } else if (shown <= 8) {
             s.wave(g, 6 + radius, s.tone.rgb(), 14, 0);
-            s.flash(at.add(0, 1, 0), 6, 0xFFF0D0, 0.7, 6);
+            // Several impacts may share a tick. Keep the primary flash ahead of the satellites.
+            s.flash(at.add(0, 1, 0), 5, s.tone.rgb(), 0.42 / Math.sqrt(shown), 5);
             FxSound.play("minecraft:entity.generic.explode", at, 3f, 0.55f);
         }
     }
@@ -313,8 +317,8 @@ public final class Spectacle {
         int tint = s.tone.rgb();
         float[] radii = {(float) (10 + radius), (float) (18 + radius * 1.5), (float) (28 + radius * 2)};
         for (int i = 0; i < radii.length; i++) s.wave(g, radii[i], mix(tint, 0xFFFFFF, 0.3f), 14 + 2 * i, 4 * i);
-        s.flash(g.add(0, 1.5, 0), 12, 0xFFF4D8, 0.8, 6);
-        s.flash(g.add(0, 1.5, 0), 8, tint, 0.7, 12);
+        s.flash(g.add(0, 1.5, 0), 8, s.tone.hot(), 0.66, 3);
+        s.flash(g.add(0, 1.5, 0), 8, tint, 0.52, 10);
         VfxDecal seal = spectacle(VfxDecal.flat(g.add(0, 0.08, 0), (float) (5 + radius), VfxTextures.GROUND_CIRCLE, 0xFFFFFF), 6, 50, 30);
         seal.curve = VfxDecal.Curve.BURST;
         seal.scaleFrom = 1.6f;
@@ -322,7 +326,7 @@ public final class Spectacle {
         s.ctx.add(seal, false);
         VfxDecal light = spectacle(VfxDecal.flat(g.add(0, 0.1, 0), (float) (8 + radius), VfxTextures.GROUND_GLOW, tint), 4, 40, 40);
         light.additive = true;
-        light.alpha = 0.55f;
+        light.alpha = 0.36f;
         s.ctx.add(light, false);
         if (s.element.equals("earth") || s.element.equals("fire")) cracks(s.ctx, g, tint, 10 + radius);
     }
@@ -344,42 +348,13 @@ public final class Spectacle {
         return d;
     }
 
-    private static VfxRibbon ribbon(List<Vec3> points, float width, int life, int[] ramp, float alpha, boolean additive) {
-        VfxRibbon r = new VfxRibbon(points, width, life);
-        r.spectacle = true;
-        r.ramp = ramp;
-        r.alpha = alpha;
-        r.additive = additive;
-        r.growTicks = 3;
-        r.fadeTicks = Math.max(3, life / 4);
-        return r;
-    }
-
-    /** Ground cracks running out from the impact: dark jagged lines with the spell's glow in them. Visual only. */
+    /** Dark, branching cuts. Keep the two layers within the old 11 x 7 x 2 ribbon quads. */
     private static void cracks(FxContext ctx, Vec3 g, int tint, double length) {
-        Random rnd = new Random(ctx.seed ^ 0xC4AC);
-        int branches = 11;
-        for (int b = 0; b < branches; b++) {
-            double a = (b + rnd.nextDouble() * 0.6) / branches * Math.PI * 2;
-            double len = length * (0.55 + 0.45 * rnd.nextDouble());
-            List<Vec3> pts = new ArrayList<>();
-            Vec3 p = g.add(0, 0.06, 0);
-            pts.add(p);
-            int steps = 7;
-            for (int s = 1; s <= steps; s++) {
-                double aa = a + (rnd.nextDouble() - 0.5) * 0.7;
-                Vec3 next = p.add(Math.cos(aa) * len / steps, 0, Math.sin(aa) * len / steps);
-                Vec3 on = FxContext.ground(next.add(0, 1.5, 0), 4);
-                p = on != null ? on.add(0, 0.04, 0) : next;
-                pts.add(p);
-            }
-            int delay = b % 3;
-            List<Vec3> line = List.copyOf(pts);
-            VfxEmitter.later(delay, () -> {
-                VfxRenderer.add(ribbon(line, 0.42f, 150, new int[]{0x1A120C}, 0.9f, false));
-                VfxRenderer.add(ribbon(line, 0.16f, 110, new int[]{0xFFFFFF, tint, tint}, 0.9f, true));
-            });
-        }
+        if (ctx.beauty <= 0) return;
+        GroundTrace trace = new GroundTrace(GroundTrace.Kind.FRACTURE, ctx.beauty < 0.75 ? 36 : 77,
+                FxContext.surface(g.y));
+        trace.fracture(ctx.seed, new GroundTrace.Point(g.x, g.z), length);
+        ctx.trace(trace, g, (float) length, tint, tint, 6, 150, 44);
     }
 
     /** What lingers: embers, frost mist, sparks, dust, motes or a void haze, for about five seconds. */

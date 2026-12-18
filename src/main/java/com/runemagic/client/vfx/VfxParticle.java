@@ -39,6 +39,8 @@ public final class VfxParticle {
     /** A gameplay tell (burning, root, silence, mark...): never capped, never evicted, never slowed. */
     public boolean tell;
     public boolean emissive = true;
+    /** Only the broad pulse created by FxContext.flash. Never dim a mark or a gameplay tell. */
+    boolean flash;
     public boolean flicker;
     public int seed;
     public SizeCurve sizeCurve = SizeCurve.FLAT;

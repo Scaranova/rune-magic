@@ -41,10 +41,9 @@ final class StormStyle extends ElementStyle {
         return true;
     }
 
-    /** A rail: a white core wound with helical arcs, a lichtenberg figure at both ends. */
+    /** SignatureFx winds the conductors. Leave a branching burn at both terminals. */
     @Override
     public void line(Spell s, Vec3 from, Vec3 to, float width) {
-        helix(s, from, to, width * 0.7, 3, VfxTextures.WHITE, new int[]{0x9CC0FF, 0x6B5BE0}, 10);
         for (Vec3 end : new Vec3[]{from, to}) {
             ground(s, end, VfxTextures.LICHTENBERG, 0x9CC0FF, 1.5f, s.linger(), true, 0.8f);
         }
@@ -67,7 +66,7 @@ final class StormStyle extends ElementStyle {
     /** A thunderclap: ball lightning, spokes to the radius, crawlers over the ground. */
     @Override
     public void sphere(Spell s, Vec3 c, double r) {
-        ball(s, c, (float) Math.min(2.5, r * 0.5));
+        ball(s, c, (float) Math.min(1.6, r * 0.32));
         int spokes = 6 + 2 * s.scale();
         for (int i = 0; i < spokes; i++) {
             double a = Math.PI * 2 * i / spokes + s.rand() * 0.3;

@@ -60,6 +60,20 @@ class CameraStyleTest {
     }
 
     @Test
+    void lowShotKeepsTheBaseInsideTheLetterboxThroughoutThePush() {
+        for (Take take : List.of(Take.PLAIN, new Take(-1, 0.2, 1.15, 0.88, 1))) {
+            for (Step step : run(CameraStyle.MONUMENT, take, Map.of(), TARGET).steps()) {
+                if (step.time < 7 || step.time >= 42) continue;
+                Frame f = step.frame;
+                double d = Math.hypot(f.pos()[0] - TARGET[0], f.pos()[2] - TARGET[2]);
+                double base = Math.atan2(TARGET[1] - f.pos()[1], d);
+                double aim = Math.atan2(f.look()[1] - f.pos()[1], d);
+                assertTrue(aim > 0 && Math.toDegrees(aim - base) < 27, "tick " + step.time);
+            }
+        }
+    }
+
+    @Test
     void theStylesDifferInStructure() {
         assertTrue(CameraStyle.ALL.size() >= 8);
         Set<Integer> counts = new HashSet<>(), lengths = new HashSet<>();

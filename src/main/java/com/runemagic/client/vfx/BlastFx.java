@@ -36,6 +36,9 @@ public final class BlastFx {
 
     /** An element's matter: the fireball's sprite, its colours, what flies out, and the cloud. */
     private record Matter(VfxSprite ball, int[] ramp, boolean light, VfxSprite chunk, int[] chunkRamp, int[] cloud, VfxSprite mark) {
+        boolean stone() {
+            return chunk == VfxTextures.ROCK_SLAB;
+        }
     }
 
     private BlastFx() {
@@ -92,7 +95,7 @@ public final class BlastFx {
         boolean inside = Minecraft.getInstance().options.getCameraType().isFirstPerson() && FxClient.cameraDistance(at) < Math.min(3, r * 0.7);
 
         // the first instant: a white heart and spikes of light to the edge
-        if (!inside) {
+        if (!inside && !m.stone()) {
             if (FxClient.flashesOn()) ctx.flash(at, (float) Math.min(4.9, r * 1.1 * k), 0xFFFFFF, 0.85f, 4);
             ctx.flash(at, (float) (r * 1.6 * k), rgb, 0.6f, 9);
         }
@@ -101,15 +104,16 @@ public final class BlastFx {
             Vec3 d = ball(ctx, 0.15);
             double len = r * (0.65 + 0.35 * ctx.geo.nextDouble()) * k;
             VfxRibbon s = new VfxRibbon(List.of(at.add(d.scale(r * (inside ? 0.4 : 0.12))), at.add(d.scale(len * 0.5)), at.add(d.scale(len))), (float) (0.10 + 0.05 * r), 7);
-            s.ramp = new int[]{0xFFFFFF, rgb};
-            s.alpha = 0.85f;
+            s.ramp = m.stone() ? FxLook.DUST : new int[]{0xFFFFFF, rgb};
+            s.additive = !m.stone();
+            s.alpha = m.stone() ? 0.55f : 0.85f;
             s.growTicks = 2;
             s.fadeTicks = 4;
             s.widthAt = t -> 1 - t;
             s.headAlpha = 0.2f;
             ctx.add(s, false);
         }
-        ctx.ring(at, HitFx.toCamera(at), (float) (r * 0.9), false, 0xFFFFFF, true, 6, 0.8f);
+        ctx.ring(at, HitFx.toCamera(at), (float) (r * 0.9), false, m.stone() ? rgb : 0xFFFFFF, !m.stone(), 6, 0.8f);
 
         // the ball of matter: fast out, then it hangs and cools
         int n = ctx.count(16 + (int) (10 * force), 1);
@@ -160,7 +164,7 @@ public final class BlastFx {
     }
 
     private static void pop(FxContext ctx, Matter m, int rgb, Vec3 at, double r) {
-        ctx.flash(at, (float) Math.min(2.5, r * 1.6), rgb, 0.7f, 5);
+        if (!m.stone()) ctx.flash(at, (float) Math.min(2.5, r * 1.6), rgb, 0.7f, 5);
         for (int i = 0; i < 6; i++) {
             Vec3 d = ball(ctx, 0.3);
             VfxParticle p = ctx.particle(at, m.ball, m.ramp, m.light, (float) (0.18 + 0.2 * r), 10);
@@ -173,21 +177,23 @@ public final class BlastFx {
     }
 
     private static void crater(FxContext ctx, Matter m, int rgb, Vec3 g, double r, float force) {
-        ctx.ring(g.add(0, 0.07, 0), null, (float) r, false, rgb, true, 9, 0.9f);
+        ctx.ring(g.add(0, 0.07, 0), null, (float) r, false, rgb, !m.stone(), 9, 0.9f);
         VfxDecal mark = VfxDecal.flat(g.add(0, 0.03, 0), (float) (r * 0.75), m.mark, 0xFFFFFF);
         mark.alpha = 0.6f;
         mark.popTicks = 3;
         mark.holdTicks = 50;
         mark.fadeTicks = 40;
         ctx.add(mark, false);
-        // still hot in the cracks
-        VfxDecal glow = VfxDecal.flat(g.add(0, 0.05, 0), (float) (r * 0.7), VfxTextures.CRACK_WEB, rgb);
-        glow.additive = true;
-        glow.alpha = 0.5f + 0.4f * force;
-        glow.popTicks = 3;
-        glow.holdTicks = 24;
-        glow.fadeTicks = 36;
-        ctx.add(glow, false);
+        if (!m.stone()) {
+            // still hot in the cracks
+            VfxDecal glow = VfxDecal.flat(g.add(0, 0.05, 0), (float) (r * 0.7), VfxTextures.CRACK_WEB, rgb);
+            glow.additive = true;
+            glow.alpha = 0.5f + 0.4f * force;
+            glow.popTicks = 3;
+            glow.holdTicks = 24;
+            glow.fadeTicks = 36;
+            ctx.add(glow, false);
+        }
         // dust driven out low along the ground, as far as the ring
         int n = ctx.afterLayers ? ctx.count(12, 1) : 0;
         for (int i = 0; i < n; i++) {
