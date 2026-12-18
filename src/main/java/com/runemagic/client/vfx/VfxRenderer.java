@@ -179,6 +179,11 @@ public final class VfxRenderer {
         sculpts.add(s);
     }
 
+    /** Optional geometry should leave the existing meshes in place. */
+    public static boolean hasMeshRoom() {
+        return meshes.size() < MAX_MESHES;
+    }
+
     public static void add(VfxMesh m) {
         if (meshes.size() >= MAX_MESHES) meshes.remove(0);
         meshes.add(m);

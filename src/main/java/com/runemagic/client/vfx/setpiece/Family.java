@@ -1,6 +1,7 @@
 package com.runemagic.client.vfx.setpiece;
 
 import com.runemagic.client.vfx.VfxMesh;
+import com.runemagic.client.vfx.VfxRenderer;
 import com.runemagic.client.vfx.VfxTextures;
 import net.minecraft.world.phys.Vec3;
 
@@ -46,12 +47,37 @@ final class Family {
 
     /** A ring of tapering spikes bursting out of the ground. */
     static void spires(Show s, Vec3 g, double radius, int n, double height) {
+        spires(s, g, radius, n, height, false);
+    }
+
+    static void iceSpires(Show s, Vec3 g, double radius, int n, double height) {
+        spires(s, g, radius, n, height, true);
+    }
+
+    private static void spires(Show s, Vec3 g, double radius, int n, double height, boolean ice) {
+        Show.Tone tone = ice ? Show.tone("frost") : s.tone;
         for (int i = 0; i < n; i++) {
             double a = i / (double) n * Math.PI * 2;
             Vec3 b = s.round(g, radius + s.rnd.nextDouble() * 2, a);
             double h = height * (0.6 + 0.6 * s.rnd.nextDouble());
             Vec3 lean = new Vec3(Math.cos(a), 0, Math.sin(a)).scale(h * 0.25);
-            s.later(i % 4, () -> s.spike(b, lean.scale(0.1), b.add(lean).add(0, h, 0), 1.4, 90, s.tone.hot(), s.tone.rgb()));
+            s.later(i % 4, () -> {
+                Vec3 axis = lean.add(0, h, 0);
+                if (ice && s.ctx.beauty >= 0.75 && VfxRenderer.hasMeshRoom()) {
+                    // Six faces share the exact foot and tip of the ribbon fallback.
+                    VfxMesh shard = new VfxMesh(VfxMesh.Shape.CONE, b, 0.7f, VfxTextures.FROST_SHEET, 90, 6, 1, 0.03);
+                    shard.axis = axis.normalize();
+                    shard.height = (float) axis.length();
+                    shard.rgb = tone.rgb();
+                    shard.additive = false;
+                    shard.alpha = 0.96f;
+                    shard.rim = 0.28f;
+                    shard.growTicks = 3;
+                    shard.fadeTicks = 14;
+                    if (s.ctx.add(shard, false)) return;
+                }
+                s.spike(b, lean.scale(0.1), b.add(axis), 1.4, 90, tone.hot(), tone.rgb());
+            });
         }
     }
 
