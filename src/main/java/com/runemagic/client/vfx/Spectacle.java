@@ -218,6 +218,9 @@ public final class Spectacle {
             Show s = casts.get(fx.seed() - fx.hop());
             if (s != null && fx.reaction().isEmpty()) impact(s, fx, focus);
         } else if (packet instanceof com.runemagic.vfx.FxPillar p) {
+            // A pillar carries its scale even when it arrives before CastFx. An ordinary cast
+            // must never retrigger a previous massive spell's filter and explosion.
+            if (p.scale() != CastFx.MASSIVE) return;
             Show s = recent(p.caster(), kind, packet, focus);
             if (s == null) return;
             double size = p.height() * 0.5 + p.radius() * 2;
