@@ -18,8 +18,8 @@ import java.util.List;
  * The Pillar shape and Rising Lance. The tell arrives with the cast: a warm
  * ground glow, a turning brass gear circle the size of the column with a counter-turning inner ring, rings that close
  * in on it and an energy hum that builds (the dodge window, shown to everyone in range, never dropped). When the column
- * fires, a wide bright beam erupts upward: a white-hot core inside a rim of the element's colour, both additive, with a
- * light flash at the foot and the top, two shockwave rings on the ground, rising sparks and a bass punch. Targets thrown
+ * fires, the element rises in the column. Earth shows its stone faces in place of the light shaft.
+ * Two shockwave rings, rising sparks and a bass punch mark the launch. Targets thrown
  * up by an Uplift column leave a short trail. A massive column is taller and wider, rings climb the beam, and the
  * caster's cinematic frames it. All of it shares one particle budget per column.
  */
@@ -128,6 +128,39 @@ public final class PillarFx {
                 : new com.runemagic.vfx.FxEffect.Element(p.element(), p.cw(), 1, 32, java.util.Map.of()), 1, true);
         FxContext body = new FxContext(ctx.seed ^ 0x9A, ctx.scale, ctx.beauty, true, FxMath.BUDGET[ctx.scale] / 2);
         boolean own = !p.element().isEmpty() && PhaseFx.style(layer).pillar(PhaseFx.spell(body, layer), floor, r, h);
+        String element = FxLook.path(p.element());
+        boolean stone = element.equals("earth");
+        boolean fire = element.equals("fire");
+        if (fire) {
+            // The tongues carry the height. A short pulse below them leaves the next beat room.
+            ctx.flash(floor.add(0, 0.6, 0), r, tint, 0.42f, 4);
+            ctx.groundGlow(floor, r, tint, 0.35f, 8, false);
+        } else if (!stone) {
+            beam(ctx, look, floor, top, r, h, wide, tint, massive, own);
+        }
+        // the shockwave: two rings on the ground, a wide one after a narrow one
+        ctx.ring(floor.add(0, 0.05, 0), null, stone ? r : r * (massive ? 4.6f : 3.2f), false, tint, !stone, 10, 0.9f);
+        VfxEmitter.later(3, () -> ctx.ring(floor.add(0, 0.06, 0), null, stone ? r : r * (massive ? 6.5f : 4.6f),
+                false, stone ? FxLook.DUST[1] : 0xFFFFFF, !stone, 12, 0.6f));
+        if (massive) climbingRings(floor, r, h, tint);
+        sparks(ctx, look, floor, r, h, massive);
+        trails(p, floor, tint, massive);
+        // the punch
+        FxSound.play("minecraft:entity.generic.explode", floor, 4f, massive ? 0.45f : 0.6f);
+        FxSound.play("minecraft:block.beacon.activate", floor, 3f, 1.6f);
+        if (massive) FxSound.play("minecraft:entity.lightning_bolt.impact", floor, 3f, 0.7f);
+        // a spectacle cast's column is Spectacle's to shake and filter
+        if (!FxClient.spectacle(p.caster())) {
+            FxSource source = FxClient.source(p.caster(), p.scale()).withForce(p.force());
+            ScreenFx.impact(element, "pillar", tint, floor, false, source);
+            BlastFx.play(element, "pillar", tint, floor.add(0, 0.6, 0), p.radius() * 1.5, 1, source);
+            if (p.upliftMain()) CameraShake.rumble(0.35f, floor, 32, source);
+        }
+        if (p.upliftMain()) heavy(ctx, floor, r, tint, massive, !stone && !fire);
+    }
+
+    private static void beam(FxContext ctx, FxLook look, Vec3 floor, Vec3 top, float r, float h,
+                             float wide, int tint, boolean massive, boolean own) {
         float thin = own ? 0.4f : 1;
         // the beam: the element's colour, its core paler but not white, so stacked layers keep their hue
         int[] rimRamp = {tint, look.coreRamp()[look.coreRamp().length - 1]};
@@ -154,32 +187,15 @@ public final class PillarFx {
         ctx.flash(floor.add(0, 1.2, 0), r * 1.2f, look.coreRamp()[0], 0.6f, 4);
         ctx.flash(top, r * 2.2f * wide, tint, 0.7f, 8);
         ctx.groundGlow(floor, r * 2.2f, tint, 0.7f, 18, look.dark());
-        // the shockwave: two rings on the ground, a wide one after a narrow one
-        ctx.ring(floor.add(0, 0.05, 0), null, r * (massive ? 4.6f : 3.2f), false, tint, true, 10, 0.9f);
-        VfxEmitter.later(3, () -> ctx.ring(floor.add(0, 0.06, 0), null, r * (massive ? 6.5f : 4.6f), false, 0xFFFFFF, true, 12, 0.6f));
-        if (massive) climbingRings(floor, r, h, tint);
-        sparks(ctx, look, floor, r, h, massive);
-        trails(p, floor, tint, massive);
-        // the punch
-        FxSound.play("minecraft:entity.generic.explode", floor, 4f, massive ? 0.45f : 0.6f);
-        FxSound.play("minecraft:block.beacon.activate", floor, 3f, 1.6f);
-        if (massive) FxSound.play("minecraft:entity.lightning_bolt.impact", floor, 3f, 0.7f);
-        // a spectacle cast's column is Spectacle's to shake and filter
-        if (!FxClient.spectacle(p.caster())) {
-            String el = p.element().substring(p.element().indexOf(':') + 1);
-            FxSource source = FxClient.source(p.caster(), p.scale()).withForce(p.force());
-            ScreenFx.impact(el, "pillar", tint, floor, false, source);
-            BlastFx.play(el, "pillar", tint, floor.add(0, 0.6, 0), p.radius() * 1.5, 1, source);
-            if (p.upliftMain()) CameraShake.rumble(0.35f, floor, 32, source);
-        }
-        if (p.upliftMain()) heavy(p, ctx, floor, r, tint, massive);
     }
 
     /** Uplift is the main rune: the launch is the spell, so the ground bursts and debris goes up with it. */
-    private static void heavy(FxPillar p, FxContext ctx, Vec3 floor, float r, int tint, boolean massive) {
-        ctx.ring(floor.add(0, 0.08, 0), null, r * (massive ? 8.5f : 6f), false, 0xFFFFFF, true, 14, 0.95f);
-        VfxEmitter.later(5, () -> ctx.ring(floor.add(0, 0.09, 0), null, r * (massive ? 10f : 7.2f), false, tint, true, 16, 0.6f));
-        ctx.flash(floor.add(0, 0.8, 0), r * 3f, tint, 0.6f, 4);
+    private static void heavy(FxContext ctx, Vec3 floor, float r, int tint, boolean massive, boolean bright) {
+        if (bright) {
+            ctx.ring(floor.add(0, 0.08, 0), null, r * (massive ? 8.5f : 6f), false, 0xFFFFFF, true, 14, 0.95f);
+            VfxEmitter.later(5, () -> ctx.ring(floor.add(0, 0.09, 0), null, r * (massive ? 10f : 7.2f), false, tint, true, 16, 0.6f));
+            ctx.flash(floor.add(0, 0.8, 0), r * 3f, tint, 0.6f, 4);
+        }
         Minecraft mc = Minecraft.getInstance();
         BlockState state = mc.level == null ? null : mc.level.getBlockState(BlockPos.containing(floor.subtract(0, 0.1, 0)));
         int rgb = 0x8A7A62;
@@ -196,7 +212,8 @@ public final class PillarFx {
             VfxParticle q = ctx.particle(floor.add(Math.cos(a) * d, 0.2, Math.sin(a) * d), VfxTextures.ROCK_SLAB, new int[]{rgb}, false,
                     (float) (0.3 + 0.4 * ctx.geo.nextDouble() * (i % 3 == 0 ? 1.5 : 1)), ctx.life(44));
             FxContext.velocity(q, new Vec3(Math.cos(a) * 0.12, (massive ? 0.75 : 0.5) + 0.35 * ctx.geo.nextDouble(), Math.sin(a) * 0.12));
-            q.gravity = 0.045;
+            // VfxParticle.tick adds gravity. A positive value sent the debris accelerating into the sky.
+            q.gravity = -0.065;
             q.drag = 0.97;
             q.frame = ctx.geo.nextInt(4);
             q.emissive = false;
