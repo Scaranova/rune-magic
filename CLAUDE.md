@@ -115,6 +115,8 @@ Regenerating art: `python3 -I tools/art/generate.py src/main/resources/assets/ru
 **In one line:** clockwork anime magic: pixel sprites under soft, stylised glowing light, with brass gears always turning.
 Impressive and weighty, still Minecraft: neither photo-real nor plain blocky.
 
+**See it:** `docs/examples/` holds about 100 screenshots sorted by theme; its `README.md` says which to open first.
+
 ### The six laws
 
 1. **The gears show.** Every cast has a brass circle of teeth turning at the real speed and direction.
