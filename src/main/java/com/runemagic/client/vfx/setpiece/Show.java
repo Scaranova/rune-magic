@@ -171,7 +171,7 @@ public final class Show {
     public void stain(Vec3 at, double half, VfxSprite sprite, int rgb, int seconds) {
         VfxDecal d = VfxDecal.terrain(at, (float) half, sprite, rgb, 90);
         d.edgeFade = true;
-        d.alpha = 0.85f;
+        d.alpha = sprite == VfxTextures.SCORCH ? 0.42f : 0.85f;
         decal(d, 4, seconds * 20, 30);
     }
 

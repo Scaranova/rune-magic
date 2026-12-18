@@ -219,7 +219,8 @@ public abstract class ElementStyle {
         double len = d.length();
         if (len < 0.5) return;
         Vec3 f = d.scale(1 / len), right = side(f), up = right.cross(f);
-        int steps = (int) Math.max(6, Math.min(24, len * 2));
+        int steps = Math.min((int) Math.max(6, Math.min(24, len * 2)), s.ctx.pools.ribbonRoom() / strands);
+        if (steps < 4) return;
         for (int k = 0; k < strands; k++) {
             List<Vec3> pts = new ArrayList<>(steps + 1);
             for (int i = 0; i <= steps; i++) {

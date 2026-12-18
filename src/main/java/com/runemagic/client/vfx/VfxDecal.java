@@ -46,6 +46,9 @@ public final class VfxDecal {
     public boolean edgeFade;
     /** Tiles of a terrain decal as {x0, z0, x1, z1, y} in world space, or null for a single quad. */
     double[][] tiles;
+    /** Projected fragments in place of a square crack stamp. */
+    GroundTrace trace;
+    int traceLimit = 12, traceAccent;
     public int age;
 
     public VfxDecal(Vec3 centre, Vec3 u, Vec3 v, float halfSize, VfxSprite sprite, int rgb) {
@@ -68,6 +71,10 @@ public final class VfxDecal {
      */
     public static VfxDecal terrain(Vec3 centre, float halfSize, VfxSprite sprite, int rgb, int maxTiles) {
         VfxDecal d = flat(centre, halfSize, sprite, rgb);
+        if (sprite == VfxTextures.CRACK_WEB) {
+            d.traceLimit = maxTiles;
+            return d;
+        }
         d.tiles = TileMath.tiles(centre.x, centre.z, halfSize, (x, z) -> {
             Vec3 g = FxContext.ground(new Vec3(x, centre.y + 1, z), 4);
             return g == null ? Double.NaN : g.y;
@@ -79,6 +86,7 @@ public final class VfxDecal {
 
     /** Quads this decal draws. */
     public int quads() {
+        if (trace != null) return trace.strips.size() * (trace.kind == GroundTrace.Kind.CHIP ? 1 : 2);
         return tiles == null ? 1 : tiles.length;
     }
 

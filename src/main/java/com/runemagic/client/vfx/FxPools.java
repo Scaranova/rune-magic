@@ -19,6 +19,23 @@ public final class FxPools {
         meshes = MESH_QUADS[t];
     }
 
+    public int ribbonRoom() {
+        return ribbons;
+    }
+
+    /** The cut replaces both ribbons and scorch tiles. Leave space for the two airborne coils. */
+    int furrowStrips() {
+        return (decals + Math.max(0, ribbons - 32)) / 2;
+    }
+
+    boolean takeFurrow(int quads) {
+        if (quads > 2 * furrowStrips()) return false;
+        int fromRibbons = Math.min(quads, Math.max(0, ribbons - 32));
+        ribbons -= fromRibbons;
+        decals -= quads - fromRibbons;
+        return true;
+    }
+
     public boolean takeRibbon(int segments) {
         if (segments > ribbons) return false;
         ribbons -= segments;

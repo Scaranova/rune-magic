@@ -170,7 +170,42 @@ public final class FxContext {
     /** Adds a decal if the cast's quad pool allows; a tell always. */
     public boolean add(VfxDecal d, boolean tell) {
         d.tell = tell;
-        if (!tell && (beauty <= 0 || !pools.takeDecal(d.quads()))) return false;
+        if (!tell) {
+            if (beauty <= 0) return false;
+            if (d.sprite == VfxTextures.CRACK_WEB) {
+                int limit = Math.min(d.traceLimit, scale == 0 ? 6 : 18);
+                d.trace = new GroundTrace(GroundTrace.Kind.CHIP, limit, surface(d.centre.y));
+                d.trace.fracture(seed, new GroundTrace.Point(d.centre.x, d.centre.z), d.halfSize);
+                // Small cracks cool into the surface, even where several impacts overlap.
+                d.rgb = d.additive ? SculptGeom.mix(0x281914, d.rgb, 0.7) : 0x392920;
+                d.additive = false;
+            }
+            if (d.quads() == 0 || !pools.takeDecal(d.quads())) return false;
+        }
+        VfxRenderer.add(d);
+        return true;
+    }
+
+    static TileMath.Height surface(double y) {
+        return (x, z) -> {
+            Vec3 g = ground(new Vec3(x, y + 0.9, z), 4);
+            return g == null ? Double.NaN : g.y;
+        };
+    }
+
+    /** The old ground ribbons pay for both the cut and its inlay, now batched in a single decal. */
+    boolean trace(GroundTrace trace, Vec3 at, float radius, int rgb, int accent, int grow, int life, int fade) {
+        if (beauty <= 0 || trace.strips.isEmpty()) return false;
+        VfxDecal d = VfxDecal.flat(at, radius, VfxTextures.WHITE, rgb);
+        d.trace = trace;
+        d.traceAccent = accent;
+        d.spectacle = trace.kind == GroundTrace.Kind.FRACTURE;
+        d.popTicks = grow;
+        d.holdTicks = life - grow - fade;
+        d.fadeTicks = fade;
+        if (trace.kind == GroundTrace.Kind.FURROW) {
+            if (!pools.takeFurrow(d.quads())) return false;
+        } else if (!pools.takeRibbon(d.quads())) return false;
         VfxRenderer.add(d);
         return true;
     }

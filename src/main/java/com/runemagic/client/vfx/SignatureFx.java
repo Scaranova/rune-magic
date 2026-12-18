@@ -91,7 +91,6 @@ final class SignatureFx {
         if (start.distanceToSqr(end) < 0.25 && !shape.equals("sphere")) return;
         switch (shape) {
             case "line" -> {
-                if (e.stat("width", 1) >= 1.5) furrow(ctx, layers, start, end, (float) Math.min(3, e.stat("width", 1)));
                 if (element.equals("storm")) {
                     // a rail is long and doubly charged: Lightning Lance also reaches far, with a single storm rune
                     int storms = e.elements().stream().filter(el -> path(el.id()).equals("storm")).mapToInt(FxEffect.Element::count).sum();
@@ -234,41 +233,25 @@ final class SignatureFx {
     }
 
     /** A wide beam: a seam torn along the ground under it, the other element rolling inside, then burning. */
-    private static void furrow(FxContext ctx, List<ShapeFx.Layer> layers, Vec3 from, Vec3 to, float width) {
-        List<Vec3> pts = new ArrayList<>();
-        int n = (int) Math.max(4, Math.min(24, from.distanceTo(to)));
-        for (int i = 0; i <= n; i++) {
-            Vec3 at = from.lerp(to, i / (double) n);
-            Vec3 g = FxContext.ground(at, 5);
-            if (g != null) pts.add(g.add(0, 0.06, 0));
-        }
-        if (pts.size() < 2) return;
+    static void furrow(FxContext ctx, List<ShapeFx.Layer> layers, Vec3 from, Vec3 to, float width) {
+        if (ctx.beauty <= 0) return;
+        Vec3 dir = to.subtract(from);
+        double lengthSq = dir.x * dir.x + dir.z * dir.z;
+        if (lengthSq < 0.01) return;
+        int strips = Math.min(ctx.beauty < 0.75 ? 24 : 48, ctx.pools.furrowStrips());
+        if (strips < 4) return;
+        GroundTrace trace = new GroundTrace(GroundTrace.Kind.FURROW, strips, (x, z) -> {
+            double t = FxMath.clamp01(((x - from.x) * dir.x + (z - from.z) * dir.z) / lengthSq);
+            Vec3 g = FxContext.ground(new Vec3(x, from.y + dir.y * t, z), 5);
+            return g == null ? Double.NaN : g.y;
+        });
+        trace.furrow(ctx.seed, new GroundTrace.Point(from.x, from.z), new GroundTrace.Point(to.x, to.z), width);
         boolean voids = has(layers, "void"), fire = has(layers, "fire");
         int seam = voids ? VIOLET : ShapeFx.primary(layers).look().tint();
-        ribbon(pts, width * 0.7f, 46, VfxTextures.RIFT_SEAM, seam, false, 0.95f).growTicks = 5;
-        ShapeFx.Frame f = ShapeFx.Frame.of(to.subtract(from));
-        for (int side = -1; side <= 1; side += 2) {
-            Vec3 off = f.right().scale(width * 0.45 * side);
-            ribbon(pts.stream().map(v -> v.add(off)).toList(), 0.12f, 40, VfxTextures.BEAM_CORE, fire ? 0xFFB040 : PALE_VIOLET, true, 0.9f).growTicks = 5;
-        }
-        // the furrow keeps burning after the seam closes: glowing cracks along the line, not a dark stain
-        if (fire) {
-            VfxRibbon ember = ribbon(pts, width * 0.45f, 70, VfxTextures.RIFT_SEAM, 0xFF7020, true, 0.9f);
-            ember.facing = VfxRibbon.Facing.GROUND;
-            ember.flicker = true;
-            ember.growTicks = 5;
-            ember.fadeTicks = 24;
-            for (int i = 0; i < pts.size(); i++) {
-                VfxDecal d = VfxDecal.terrain(pts.get(i), width * 0.85f, VfxTextures.CRACK_WEB, 0xFF8030, 9);
-                d.additive = true;
-                d.alpha = 0.8f;
-                d.holdTicks = 40;
-                d.fadeTicks = 20;
-                d.edgeFade = true;
-                ctx.add(d, false);
-            }
-        }
-        int count = ctx.beauty <= 0 ? 0 : (int) Math.max(2, Math.round(3 * ctx.beauty));
+        if (!ctx.trace(trace, from.lerp(to, 0.5), width, seam, fire ? 0xFF8026 : seam, 5, fire ? 70 : 46, fire ? 26 : 15)) return;
+        List<Vec3> pts = trace.strips.stream().map(p -> new Vec3(p.a().x(), p.y(), p.a().z())).toList();
+        ShapeFx.Frame f = ShapeFx.Frame.of(dir);
+        int count = (int) Math.max(2, Math.round(3 * ctx.beauty));
         VfxRenderer.add(VfxEmitter.of(age -> {
             for (int i = 0; i < count; i++) {
                 Vec3 base = pts.get(ctx.geo.nextInt(pts.size()));

@@ -43,6 +43,8 @@ final class FireStyle extends ElementStyle {
     @Override
     public void line(Spell s, Vec3 from, Vec3 to, float width) {
         helix(s, from, to, width * 0.55, 2, VfxTextures.HEAT_RIBBON, FLAME, 12);
+        // The wide beam already carries a continuous charred cut along its actual path.
+        if (width >= 1.5f) return;
         Vec3 d = to.subtract(from);
         int marks = (int) Math.min(8, d.length() / 2);
         for (int i = 1; i <= marks; i++) {

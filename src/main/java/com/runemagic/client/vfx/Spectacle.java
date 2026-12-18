@@ -345,42 +345,13 @@ public final class Spectacle {
         return d;
     }
 
-    private static VfxRibbon ribbon(List<Vec3> points, float width, int life, int[] ramp, float alpha, boolean additive) {
-        VfxRibbon r = new VfxRibbon(points, width, life);
-        r.spectacle = true;
-        r.ramp = ramp;
-        r.alpha = alpha;
-        r.additive = additive;
-        r.growTicks = 3;
-        r.fadeTicks = Math.max(3, life / 4);
-        return r;
-    }
-
-    /** Ground cracks running out from the impact: dark jagged lines with the spell's glow in them. Visual only. */
+    /** Dark, branching cuts. Keep the two layers within the old 11 x 7 x 2 ribbon quads. */
     private static void cracks(FxContext ctx, Vec3 g, int tint, double length) {
-        Random rnd = new Random(ctx.seed ^ 0xC4AC);
-        int branches = 11;
-        for (int b = 0; b < branches; b++) {
-            double a = (b + rnd.nextDouble() * 0.6) / branches * Math.PI * 2;
-            double len = length * (0.55 + 0.45 * rnd.nextDouble());
-            List<Vec3> pts = new ArrayList<>();
-            Vec3 p = g.add(0, 0.06, 0);
-            pts.add(p);
-            int steps = 7;
-            for (int s = 1; s <= steps; s++) {
-                double aa = a + (rnd.nextDouble() - 0.5) * 0.7;
-                Vec3 next = p.add(Math.cos(aa) * len / steps, 0, Math.sin(aa) * len / steps);
-                Vec3 on = FxContext.ground(next.add(0, 1.5, 0), 4);
-                p = on != null ? on.add(0, 0.04, 0) : next;
-                pts.add(p);
-            }
-            int delay = b % 3;
-            List<Vec3> line = List.copyOf(pts);
-            VfxEmitter.later(delay, () -> {
-                VfxRenderer.add(ribbon(line, 0.42f, 150, new int[]{0x1A120C}, 0.9f, false));
-                VfxRenderer.add(ribbon(line, 0.16f, 110, new int[]{0xFFFFFF, tint, tint}, 0.9f, true));
-            });
-        }
+        if (ctx.beauty <= 0) return;
+        GroundTrace trace = new GroundTrace(GroundTrace.Kind.FRACTURE, ctx.beauty < 0.75 ? 36 : 77,
+                FxContext.surface(g.y));
+        trace.fracture(ctx.seed, new GroundTrace.Point(g.x, g.z), length);
+        ctx.trace(trace, g, (float) length, tint, tint, 6, 150, 44);
     }
 
     /** What lingers: embers, frost mist, sparks, dust, motes or a void haze, for about five seconds. */
