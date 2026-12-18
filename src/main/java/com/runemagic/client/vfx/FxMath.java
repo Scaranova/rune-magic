@@ -26,6 +26,16 @@ public final class FxMath {
     private FxMath() {
     }
 
+    /**
+     * Several lights can meet at the wand. Keep their cores visible but let the scene show through
+     * when a soft flash alone would cover the view. Use the actual camera, including a moving shot.
+     */
+    static float flashGain(float distanceSquared, float halfSize) {
+        if (halfSize <= 0 || distanceSquared >= 2.25f * halfSize * halfSize) return 1;
+        double t = distanceSquared / (2.25 * halfSize * halfSize);
+        return (float) (0.08 + 0.92 * smooth(t));
+    }
+
     // ---- curves (section 9), t in 0..1 ----
 
     /** Ease-out-back with overshoot 1.2: glyph pop-in, trap snap. */

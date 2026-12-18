@@ -153,6 +153,7 @@ public final class FxContext {
         if (size >= 5 && !com.runemagic.client.ClientConfig.FLASHES.get()) return;
         if (size >= 8 && com.runemagic.client.ClientConfig.REDUCE_FLASHING.get()) alpha *= 0.5f;
         VfxParticle p = particle(at, VfxTextures.SOFT_DOT, new int[]{rgb}, true, size, life);
+        p.flash = true;
         p.alpha = alpha;
         p.alphaCurve = VfxParticle.AlphaCurve.FADE;
         add(p, true);

@@ -16,6 +16,21 @@ class PrimitivesTest {
     }
 
     @Test
+    void closeFlashKeepsItsCoreAndRecoversWithCameraDistance() {
+        assertEquals(1f, FxMath.flashGain(0, 0));
+        assertEquals(0.08f, FxMath.flashGain(0, 3));
+        assertEquals(1f, FxMath.flashGain(9, 2));
+        assertEquals(1f, FxMath.flashGain(100, 2));
+        assertEquals(FxMath.flashGain(1, 2), FxMath.flashGain(4, 4));
+        float last = 0;
+        for (int i = 0; i <= 160; i++) {
+            float gain = FxMath.flashGain(i / 10f, 2);
+            assertTrue(gain >= last && gain <= 1);
+            last = gain;
+        }
+    }
+
+    @Test
     void clockAtRealSpeedStepsEveryTickAndKeepsThePartial() {
         for (int i = 0; i < 5; i++) {
             assertTrue(VfxClock.tick());

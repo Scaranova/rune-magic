@@ -329,6 +329,7 @@ public final class VfxRenderer {
             float x = (float) (lerp(partial, p.px, p.x) - cam.x);
             float y = (float) (lerp(partial, p.py, p.y) - cam.y);
             float z = (float) (lerp(partial, p.pz, p.z) - cam.z);
+            if (p.flash) a *= FxMath.flashGain(x * x + y * y + z * z, size);
             int lightCoords = p.emissive ? LightTexture.FULL_BRIGHT
                     : LevelRenderer.getLightColor(mc.level, BlockPos.containing(p.x, p.y, p.z));
             q.set(camera.rotation());
