@@ -182,23 +182,41 @@ public final class ZenithFx {
         Vec3 sky = p.sky();
         boolean massive = p.scale() == 2;
         float w = massive ? 1.9f : 1.15f;
-        VfxRibbon rim = new VfxRibbon(List.of(sky, sky.lerp(to, 0.5), to), w * 1.5f, 14);
+        boolean storm = FxLook.path(p.element()).equals("storm");
+        // Both strands share the same endpoints and the same kink at each joint.
+        List<Vec3> path = storm ? FxGeom.arc(sky, to, 9, 0.045, ctx.deco) : List.of(sky, sky.lerp(to, 0.5), to);
+        VfxRibbon rim = new VfxRibbon(path, w * (storm ? 0.88f : 1.5f), 14);
         rim.tiled(VfxTextures.BEAM_GLOW, 0.25f, 0.2f);
         rim.ramp = new int[]{tint, look.coreRamp()[look.coreRamp().length - 1]};
         rim.alpha = 0.45f;
         rim.growTicks = 2;
         rim.fadeTicks = 8;
-        VfxRenderer.add(rim);
-        VfxRibbon core = new VfxRibbon(List.of(sky, sky.lerp(to, 0.5), to), w * 0.35f, 11);
+        if (storm) {
+            rim.ramp = new int[]{FxLook.STORM[2], FxLook.STORM[3]};
+            rim.alpha = 0.38f;
+            ctx.add(rim, false);
+        } else {
+            VfxRenderer.add(rim);
+        }
+        VfxRibbon core = new VfxRibbon(path, w * (storm ? 0.21f : 0.35f), 11);
         core.tiled(VfxTextures.BEAM_CORE, 0.3f, 0.35f);
         core.ramp = new int[]{0xFFFFFF, look.coreRamp()[0], tint};
         core.alpha = 0.75f;
         core.growTicks = 2;
         core.fadeTicks = 7;
-        VfxRenderer.add(core);
+        if (storm) {
+            core.taper(1, 0.6f);
+            core.onTick = r -> {
+                if (r.age == 3) rim.points = r.points = FxGeom.arc(sky, to, 9, 0.026, ctx.deco);
+            };
+            ctx.add(core, true);
+            ctx.flash(to, w * 1.6f, tint, 0.63f, 5);
+        } else {
+            VfxRenderer.add(core);
+            ctx.flash(to, w * 2.8f, tint, 0.9f, 7);
+            ctx.flash(to, w * 1.0f, look.coreRamp()[0], 0.6f, 4);
+        }
         ctx.flash(sky, w * 2.4f, tint, 0.85f, 6);
-        ctx.flash(to, w * 2.8f, tint, 0.9f, 7);
-        ctx.flash(to, w * 1.0f, look.coreRamp()[0], 0.6f, 4);
         Vec3 g = FxContext.ground(to.add(0, 0.5, 0), 4);
         if (g != null) {
             ctx.ring(g.add(0, 0.05, 0), null, massive ? 7f : 3.8f, false, tint, true, 10, 0.9f);
@@ -223,17 +241,22 @@ public final class ZenithFx {
         debugShells++;
         ctx.flash(p.sky(), 2.6f, SPARK, 0.9f, 6);
         FxSound.play("minecraft:entity.firework_rocket.launch", p.sky(), 2.5f, 1.6f);
+        boolean stone = FxLook.path(p.element()).equals("earth");
         Vec3[] prev = {p.sky()};
         VfxRenderer.add(VfxEmitter.of(age -> {
             boolean gone = shell.isRemoved() || age >= TRAIL_MAX;
             Vec3 head = gone ? prev[0] : shell.position();
             if (head.distanceToSqr(prev[0]) > 0.001) {
                 VfxRibbon streak = new VfxRibbon(List.of(prev[0], head), 0.55f, 10);
-                streak.ramp = new int[]{SPARK, tint, tint};
-                streak.alpha = 0.6f;
+                streak.ramp = stone ? FxLook.DUST : new int[]{SPARK, tint, tint};
+                streak.additive = !stone;
+                streak.alpha = stone ? 0.38f : 0.6f;
                 streak.fadeTicks = 8;
                 VfxRenderer.add(streak);
-                VfxParticle core = ctx.particle(head, VfxTextures.SOFT_DOT, new int[]{0xFFFFFF, SPARK}, true, 1.0f, 2);
+                VfxParticle core = stone
+                        ? ctx.particle(head, VfxTextures.ROCK_SLAB, FxLook.EARTH, false, 1.15f, 2)
+                        : ctx.particle(head, VfxTextures.SOFT_DOT, new int[]{0xFFFFFF, SPARK}, true, 1.0f, 2);
+                core.emissive = !stone;
                 core.tell = true;
                 VfxRenderer.add(core);
                 if (age % 2 == 0) {
@@ -249,7 +272,19 @@ public final class ZenithFx {
             if (age == 4) FxSound.play("minecraft:entity.firework_rocket.launch", head, 2f, 0.8f);
             prev[0] = head;
             if (gone) {
-                ctx.flash(head, 3.5f, tint, 0.9f, 6);
+                if (stone && shell.isRemoved()) {
+                    // Keep the dust at the last known shell position, even on an intercepted shot.
+                    for (int i = 0; i < ctx.count(7, 1); i++) {
+                        double a = ctx.geo.nextDouble() * Math.PI * 2;
+                        VfxParticle chip = ctx.particle(head, VfxTextures.ROCK_SLAB, FxLook.DUST, false, 0.28f, ctx.life(10));
+                        FxContext.velocity(chip, new Vec3(0.15 * Math.cos(a), 0.14 + 0.16 * ctx.geo.nextDouble(), 0.15 * Math.sin(a)));
+                        chip.gravity = -0.07;
+                        chip.emissive = false;
+                        ctx.add(chip, false);
+                    }
+                } else if (!stone) {
+                    ctx.flash(head, 3.5f, tint, 0.9f, 6);
+                }
                 shake(p, head, 0.45);
             }
             return !gone;
