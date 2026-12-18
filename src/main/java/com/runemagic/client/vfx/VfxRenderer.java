@@ -169,6 +169,11 @@ public final class VfxRenderer {
         ribbons.add(r);
     }
 
+    /** Optional details can fall back to ribbons instead of displacing another spell's model. */
+    public static boolean hasSculptRoom() {
+        return sculpts.size() < MAX_SCULPTS;
+    }
+
     public static void add(VfxSculpt s) {
         if (sculpts.size() >= MAX_SCULPTS) sculpts.remove(0);
         sculpts.add(s);

@@ -2,6 +2,7 @@ package com.runemagic.client.vfx.setpiece;
 
 import com.runemagic.client.vfx.FxMath;
 import com.runemagic.client.vfx.VfxMesh;
+import com.runemagic.client.vfx.VfxRenderer;
 import com.runemagic.client.vfx.VfxSculpt;
 import com.runemagic.client.vfx.VfxTextures;
 import net.minecraft.world.phys.Vec3;
@@ -324,7 +325,7 @@ final class ColdPieces {
     private static void rib(Show s, Vec3 mid, double w, int rgb) {
         Vec3 a = s.on(mid.subtract(s.side.scale(w)));
         Vec3 b = s.on(mid.add(s.side.scale(w)));
-        if (s.ctx.beauty < 0.75 || Math.abs(a.y - b.y) > 0.4) {
+        if (s.ctx.beauty < 0.75 || Math.abs(a.y - b.y) > 0.4 || !VfxRenderer.hasSculptRoom()) {
             // Trace each bank independently where one solid pair would leave a floating root.
             for (Vec3 foot : List.of(a, b)) {
                 Vec3 end = mid.add(0, 1.27 * w, 0).subtract(s.aim.scale(0.34 * w));
