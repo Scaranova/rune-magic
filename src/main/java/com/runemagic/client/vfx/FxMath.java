@@ -171,6 +171,15 @@ public final class FxMath {
         return 0.15 - 0.07 * t;
     }
 
+    /** Two orbiting wires leave eight segments free even on a small cast. */
+    static int windingSteps(double length) {
+        return Math.clamp((int) Math.ceil(length * 1.5), 6, 20);
+    }
+
+    static double windingRadius(double length, double t) {
+        return t <= 0 || t >= 1 ? 0 : 0.38 * Math.min(1, length * 0.3) * Math.sin(Math.PI * t);
+    }
+
     // ---- cone ----
 
     /** Drag of cone particles; their start speed makes them reach their distance in {@link #CONE_TICKS}. */

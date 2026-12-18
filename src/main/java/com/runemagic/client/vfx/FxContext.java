@@ -243,12 +243,12 @@ public final class FxContext {
         double jitter = FxMath.arcJitter(rpm);
         long sub = geo.nextLong();
         VfxRibbon core = new VfxRibbon(FxGeom.arc(a, b, segs, jitter, new Random(sub)), 0.06f * thickness, life);
-        core.ramp = new int[]{0xFFFFFF};
+        core.ramp = new int[]{0xFFFFFF, glowRamp[Math.min(1, glowRamp.length - 1)]};
         core.flicker = true;
         core.fadeTicks = 2;
         VfxRibbon glow = new VfxRibbon(core.points, 0.2f * thickness, life);
         glow.ramp = new int[]{glowRamp[Math.min(2, glowRamp.length - 1)]};
-        glow.alpha = 0.4f;
+        glow.alpha = 0.32f;
         glow.fadeTicks = 2;
         core.onTick = r -> {
             if (r.age == 2) {
@@ -258,17 +258,25 @@ public final class FxContext {
         };
         VfxRenderer.add(glow);
         VfxRenderer.add(core);
-        // one or two forks at about 30 % of the length
+        // Attach each fork to a vertex, not a position saved before the second strike.
         int forks = 1 + geo.nextInt(2);
-        for (int i = 0; i < forks && a.distanceTo(b) > 1.5; i++) {
-            Vec3 from = core.points.get(Math.max(1, core.points.size() / 3));
+        double length = a.distanceTo(b);
+        for (int i = 0; i < forks && length > 1.5; i++) {
+            int joint = i == 0 ? segs / 3 : 2 * segs / 3;
             Vec3 dir = b.subtract(a).normalize();
             Vec3 side = new Vec3(geo.nextDouble() - 0.5, geo.nextDouble() - 0.5, geo.nextDouble() - 0.5).normalize();
-            Vec3 to = from.add(dir.add(side).normalize().scale(a.distanceTo(b) * 0.3));
-            VfxRibbon fork = new VfxRibbon(FxGeom.arc(from, to, 4, jitter, new Random(sub + 7 + i)), 0.035f * thickness, Math.max(2, life - 1));
-            fork.ramp = new int[]{glowRamp[Math.min(1, glowRamp.length - 1)]};
+            Vec3 reach = dir.add(side).normalize().scale(length * (i == 0 ? 0.28 : 0.16));
+            long forkSeed = sub + 7 + i;
+            VfxRibbon fork = new VfxRibbon(FxGeom.fork(core.points, joint, reach, jitter, forkSeed),
+                    0.045f * thickness, Math.max(2, life - 1));
+            fork.ramp = new int[]{glowRamp[Math.min(1, glowRamp.length - 1)], glow.ramp[0]};
+            fork.taper(1, 0.08f);
             fork.alpha = 0.8f;
+            fork.headAlpha = 0.45f;
             fork.fadeTicks = 2;
+            fork.onTick = r -> {
+                if (r.age == 2) r.points = FxGeom.fork(core.points, joint, reach, jitter, forkSeed + 1);
+            };
             VfxRenderer.add(fork);
         }
     }
