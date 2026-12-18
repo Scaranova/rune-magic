@@ -1,0 +1,20 @@
+{
+  "elements": [
+    "runemagic:storm",
+    "runemagic:life"
+  ],
+  "name": "Galvanise",
+  "applies_to": "caster",
+  "stats": {
+    "speed": {
+      "base": 0.2,
+      "exp": -0.5
+    },
+    "duration_seconds": {
+      "base": 4,
+      "exp": -0.7
+    }
+  },
+  "description": "The caster gains movement speed.",
+  "mark_seconds": 4
+}

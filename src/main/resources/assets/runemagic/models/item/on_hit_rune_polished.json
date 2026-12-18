@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "runemagic:item/on_hit_rune",
+    "layer1": "runemagic:item/polished_overlay"
+  }
+}

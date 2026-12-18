@@ -1,0 +1,21 @@
+{
+  "elements": [
+    "runemagic:frost",
+    "runemagic:life"
+  ],
+  "name": "Slow Bloom",
+  "applies_to": "allies",
+  "stats": {
+    "heal_per_second": 0.5,
+    "duration_seconds": {
+      "base": 4,
+      "exp": -0.7
+    },
+    "radius": {
+      "base": 3,
+      "exp": -0.5
+    }
+  },
+  "description": "A cool mist mends the caster and allies near the target.",
+  "mark_seconds": 4
+}

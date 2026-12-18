@@ -1,0 +1,7 @@
+{
+  "tag": "minecraft:aquatic",
+  "multipliers": {
+    "runemagic:fire": 0.75,
+    "runemagic:storm": 1.25
+  }
+}

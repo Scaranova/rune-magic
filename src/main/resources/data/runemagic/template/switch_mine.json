@@ -1,0 +1,19 @@
+{
+  "name": "Switch Mine",
+  "wand": "runemagic:brass",
+  "role": "utility",
+  "lore": "Wire it to the doorbell.",
+  "text": "A trap that throws the first intruder back. A redstone signal at its block sets off a fire blast there.",
+  "teaches": "Trap, and OnRedstone: the circuit decides.",
+  "grid": [
+    ". . core . .",
+    ". . trap . .",
+    ". . earth . .",
+    ". . on_redstone . .",
+    ". . sphere . .",
+    ". . shaft . .",
+    ". . fire . ."
+  ],
+  "massive": false,
+  "order": 8
+}

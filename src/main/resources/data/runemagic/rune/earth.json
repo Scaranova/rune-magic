@@ -1,0 +1,5 @@
+{
+  "name": "Earth", "family": "element", "stress": 24,
+  "cw":  { "damage": { "base": 4, "exp": -0.7 }, "knockback": { "base": 2, "exp": -0.5 }, "armour_reduction": { "base": 4, "exp": -0.5 }, "duration_seconds": { "base": 5, "exp": -0.7 } },
+  "ccw": { "shield": { "base": 4, "exp": -0.7 }, "slow": { "base": 0.3, "exp": -0.5 }, "duration_seconds": { "base": 5, "exp": -0.7 } }
+}

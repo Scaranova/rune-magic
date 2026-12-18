@@ -1,0 +1,5 @@
+{
+  "name": "Split", "family": "modifier", "stress": 30,
+  "add": { "projectiles": 1 },
+  "multiply": { "damage": -0.15, "heal": -0.15, "drain": -0.15 }
+}

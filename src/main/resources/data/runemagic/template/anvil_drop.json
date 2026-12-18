@@ -1,0 +1,19 @@
+{
+  "name": "Anvil Drop",
+  "wand": "runemagic:artillery",
+  "role": "control",
+  "lore": "Comedy, then physics.",
+  "text": "A heavy shot of stone fired from above you onto one target.",
+  "grid": [
+    ". . core . .",
+    ". . large_cog_half . .",
+    ". . point zenith .",
+    ". . earth . .",
+    ". . power . .",
+    ". . . . .",
+    ". . . . .",
+    ". . . . ."
+  ],
+  "massive": false,
+  "order": 69
+}

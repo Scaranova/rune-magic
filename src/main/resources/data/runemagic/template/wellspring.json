@@ -1,0 +1,18 @@
+{
+  "name": "Wellspring",
+  "wand": "runemagic:mender",
+  "role": "support",
+  "lore": "Leave something kind behind you.",
+  "text": "A spring that waits for the first to step in, then heals and shields every ally around it.",
+  "grid": [
+    ". core .",
+    "life trap duration",
+    ". life earth",
+    ". . .",
+    ". . .",
+    ". . .",
+    ". . ."
+  ],
+  "massive": false,
+  "order": 53
+}

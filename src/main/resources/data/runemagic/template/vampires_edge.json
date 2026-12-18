@@ -1,0 +1,19 @@
+{
+  "name": "Vampire's Edge",
+  "wand": "runemagic:blade",
+  "role": "pvp_duel",
+  "lore": "It drinks so that you need not.",
+  "text": "Your next hit steals health and blinks you forward; the next creature to strike you is chilled.",
+  "teaches": "The Blade Wand waits for a melee blow. Life and Void react: Life Drain.",
+  "grid": [
+    ". core point",
+    ". trap shaft",
+    ". frost life",
+    ". . void",
+    ". . .",
+    ". . .",
+    ". . ."
+  ],
+  "massive": false,
+  "order": 12
+}

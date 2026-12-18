@@ -1,0 +1,4 @@
+{
+  "name": "Sphere", "family": "shape", "stress": 20,
+  "stats": { "radius": { "base": 3, "exp": -0.5 } }
+}

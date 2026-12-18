@@ -1,0 +1,13 @@
+{
+  "runes": [
+    "runemagic:earth",
+    "runemagic:uplift"
+  ],
+  "name": "Landslide",
+  "multiply": {
+    "slam": 0.12,
+    "armour_reduction": 0.2,
+    "duration_seconds": 0.15
+  },
+  "description": "Earth throws what it carries: 20 % more armour broken, for longer, and a harder slam."
+}

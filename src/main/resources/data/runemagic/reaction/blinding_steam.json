@@ -1,0 +1,20 @@
+{
+  "elements": [
+    "runemagic:fire",
+    "runemagic:frost"
+  ],
+  "name": "Blinding Steam",
+  "applies_to": "area",
+  "stats": {
+    "blind_seconds": {
+      "base": 2,
+      "exp": -0.7
+    },
+    "radius": {
+      "base": 3,
+      "exp": -0.5
+    }
+  },
+  "description": "A steam cloud entity on the target blinds everyone hostile inside.",
+  "mark_seconds": 4
+}

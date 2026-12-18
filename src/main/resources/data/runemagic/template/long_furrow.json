@@ -1,0 +1,19 @@
+{
+  "name": "Long Furrow",
+  "wand": "runemagic:colossus",
+  "role": "pve_clear",
+  "lore": "Plough the field. Salt it later.",
+  "text": "A beam twice as wide as any other: it drags in all it crosses, silences them and sets them ablaze.",
+  "grid": [
+    ". . . . . . .",
+    ". . . . . . .",
+    ". . . . . . .",
+    ". . . core . . .",
+    ". . . line . . .",
+    ". . . fire void . .",
+    ". . . void range . .",
+    ". . . fire . . ."
+  ],
+  "massive": false,
+  "order": 62
+}

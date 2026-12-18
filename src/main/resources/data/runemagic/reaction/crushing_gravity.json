@@ -1,0 +1,20 @@
+{
+  "elements": [
+    "runemagic:earth",
+    "runemagic:void"
+  ],
+  "name": "Crushing Gravity",
+  "applies_to": "target",
+  "stats": {
+    "damage": {
+      "base": 3,
+      "exp": -0.7
+    },
+    "root_seconds": {
+      "base": 0.75,
+      "exp": -0.7
+    }
+  },
+  "description": "The target is pressed to the ground.",
+  "mark_seconds": 4
+}

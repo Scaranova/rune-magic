@@ -1,0 +1,17 @@
+{
+  "name": "Thunderhead",
+  "wand": "runemagic:andesite",
+  "role": "massive",
+  "lore": "It goes looking for the next one before the first has fallen.",
+  "text": "Tripled lightning that leaps through a whole pack, then strikes the same path again.",
+  "grid": [
+    ". core .",
+    "echo chain storm",
+    ". storm .",
+    ". range .",
+    ". storm .",
+    ". . ."
+  ],
+  "massive": true,
+  "order": 20
+}

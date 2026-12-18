@@ -1,0 +1,18 @@
+{
+  "name": "Cold Circuit",
+  "wand": "runemagic:brass",
+  "role": "pve_clear",
+  "lore": "Ice conducts better than you were told.",
+  "text": "Frost, then lightning, leaping from body to body. Together they set off Freezing Chain Lightning on every link.",
+  "grid": [
+    ". . core . .",
+    ". . chain storm .",
+    ". . frost . .",
+    ". . range . .",
+    ". . . . .",
+    ". . . . .",
+    ". . . . ."
+  ],
+  "massive": false,
+  "order": 29
+}

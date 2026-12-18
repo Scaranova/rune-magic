@@ -1,0 +1,16 @@
+{
+  "name": "Dive Bomber",
+  "wand": "runemagic:sentinel",
+  "role": "massive",
+  "lore": "It was never planning to come back.",
+  "text": "The drone dives and bursts in tripled fire, twice, then drops a trap that pulls in and silences whoever is left, twice.",
+  "grid": [
+    ". . core trap echo",
+    ". fire sphere duration .",
+    ". echo fire void .",
+    ". fire power shaft .",
+    ". . earth void ."
+  ],
+  "massive": true,
+  "order": 55
+}

@@ -1,0 +1,12 @@
+{
+  "runes": [
+    "runemagic:frost",
+    "runemagic:duration"
+  ],
+  "name": "Long Winter",
+  "multiply": {
+    "duration_seconds": 0.15,
+    "root_seconds": 0.1
+  },
+  "description": "Winter settles in: the cold lasts 15 % longer again."
+}

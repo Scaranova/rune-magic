@@ -1,0 +1,19 @@
+{
+  "name": "Whiteout",
+  "wand": "runemagic:artillery",
+  "role": "massive",
+  "lore": "The forecast was wrong, and so were you to stand there.",
+  "text": "Nine shells of ice fall over the spot: some root, some freeze, some crack with lightning. Six strike again.",
+  "grid": [
+    ". . core . .",
+    ". . large_cog_half . .",
+    ". shaft sphere . .",
+    ". frost split echo .",
+    ". sphere frost split .",
+    ". split . sphere .",
+    "split frost split split storm",
+    ". . echo . ."
+  ],
+  "massive": true,
+  "order": 34
+}

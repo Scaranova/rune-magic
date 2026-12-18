@@ -1,0 +1,5 @@
+{
+  "name": "Echo", "family": "modifier", "stress": 60,
+  "stats": { "echo_delay_ticks": 15 },
+  "add": { "echo_strength": 0.6 }
+}

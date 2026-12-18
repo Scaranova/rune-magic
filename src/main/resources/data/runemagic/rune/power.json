@@ -1,0 +1,4 @@
+{
+  "name": "Power", "family": "modifier", "stress": 20,
+  "multiply": { "damage": 0.25, "heal": 0.25, "drain": 0.25 }
+}

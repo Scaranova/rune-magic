@@ -1,0 +1,17 @@
+{
+  "name": "Gravewell",
+  "wand": "runemagic:andesite",
+  "role": "massive",
+  "lore": "The ground remembers that it wants you back.",
+  "text": "Drags everyone in, silences them and roots them at your feet, then does it all again at full strength.",
+  "grid": [
+    ". core .",
+    ". sphere .",
+    ". echo .",
+    ". void echo",
+    ". shaft .",
+    ". frost ."
+  ],
+  "massive": true,
+  "order": 21
+}

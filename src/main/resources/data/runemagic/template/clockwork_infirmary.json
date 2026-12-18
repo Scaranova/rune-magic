@@ -1,0 +1,18 @@
+{
+  "name": "Clockwork Infirmary",
+  "wand": "runemagic:brass",
+  "role": "support",
+  "lore": "Press the button. Feel better.",
+  "text": "Guards a spot with a stone trap. A redstone signal at its block heals everyone around it.",
+  "grid": [
+    ". . core . .",
+    ". . trap shaft .",
+    ". . earth on_redstone .",
+    ". . . sphere .",
+    ". . life range .",
+    ". . . life .",
+    ". . . . ."
+  ],
+  "massive": false,
+  "order": 31
+}

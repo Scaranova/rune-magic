@@ -1,0 +1,19 @@
+{
+  "name": "Skyburst",
+  "wand": "runemagic:brass",
+  "role": "pve_clear",
+  "lore": "A miss is only a longer fuse.",
+  "text": "Two bolts of frost; each one that hits nothing bursts into a storm sphere at the end of its flight.",
+  "teaches": "Split, and OnExpiry: a miss is not wasted.",
+  "grid": [
+    ". . core . .",
+    ". . point . .",
+    ". . frost . .",
+    ". . split . .",
+    ". . on_expiry . .",
+    ". . sphere . .",
+    ". . storm . ."
+  ],
+  "massive": false,
+  "order": 9
+}

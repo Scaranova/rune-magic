@@ -1,0 +1,18 @@
+{
+  "name": "Triage Dart",
+  "wand": "runemagic:mender",
+  "role": "support",
+  "lore": "Hold still. Or do not, it will find you.",
+  "text": "A doubled heal that homes on the ally under your crosshair, 25 blocks away.",
+  "grid": [
+    ". core .",
+    ". point .",
+    ". range .",
+    ". power life",
+    ". life .",
+    ". . .",
+    ". . ."
+  ],
+  "massive": false,
+  "order": 52
+}

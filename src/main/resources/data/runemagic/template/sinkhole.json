@@ -1,0 +1,17 @@
+{
+  "name": "Sinkhole",
+  "wand": "runemagic:andesite",
+  "role": "control",
+  "lore": "The floor has made up its mind.",
+  "text": "Opens a well where it lands that drags everyone near to one spot and holds them there for a good while.",
+  "grid": [
+    ". core .",
+    ". point .",
+    ". earth .",
+    ". gravity_well .",
+    ". . .",
+    ". . ."
+  ],
+  "massive": false,
+  "order": 68
+}

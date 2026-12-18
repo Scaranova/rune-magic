@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "runemagic:andesite_wand"
+    },
+    "title": {
+      "translate": "advancement.runemagic.root"
+    },
+    "description": {
+      "translate": "advancement.runemagic.root.desc"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/andesite.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "alloy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "create:andesite_alloy"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

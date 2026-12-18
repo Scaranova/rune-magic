@@ -1,0 +1,11 @@
+{
+  "runes": [
+    "runemagic:line",
+    "runemagic:ricochet"
+  ],
+  "name": "Trick Shot",
+  "multiply": {
+    "range": 0.15
+  },
+  "description": "A straight line banks best: 15 % more range."
+}

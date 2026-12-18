@@ -1,0 +1,12 @@
+{
+  "runes": [
+    "runemagic:fire",
+    "runemagic:zenith"
+  ],
+  "name": "Falling Star",
+  "multiply": {
+    "damage": 0.08,
+    "radius": 0.1
+  },
+  "description": "Fire falls hotter than it flies: 8 % more damage, 10 % wider."
+}

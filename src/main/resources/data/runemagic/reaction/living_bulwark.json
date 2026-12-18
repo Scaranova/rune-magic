@@ -1,0 +1,24 @@
+{
+  "elements": [
+    "runemagic:earth",
+    "runemagic:life"
+  ],
+  "name": "Living Bulwark",
+  "applies_to": "allies",
+  "stats": {
+    "shield": {
+      "base": 3,
+      "exp": -0.7
+    },
+    "duration_seconds": {
+      "base": 5,
+      "exp": -0.7
+    },
+    "radius": {
+      "base": 4,
+      "exp": -0.5
+    }
+  },
+  "description": "The caster and allies near the target gain an absorption shield.",
+  "mark_seconds": 4
+}

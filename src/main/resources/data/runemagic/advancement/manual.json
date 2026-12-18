@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "runemagic:rune_manual"
+    },
+    "title": {
+      "translate": "advancement.runemagic.manual"
+    },
+    "description": {
+      "translate": "advancement.runemagic.manual.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:rune_manual"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "runemagic:root"
+}

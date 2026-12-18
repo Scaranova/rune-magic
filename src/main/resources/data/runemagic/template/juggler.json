@@ -1,0 +1,17 @@
+{
+  "name": "Juggler",
+  "wand": "runemagic:andesite",
+  "role": "control",
+  "lore": "Catch, throw, catch, throw.",
+  "text": "A bolt of stone that lifts whatever it hits, then does it again a moment later, weaker. A player is lifted less the second time.",
+  "grid": [
+    ". core .",
+    ". point uplift",
+    ". earth .",
+    ". echo .",
+    ". . .",
+    ". . ."
+  ],
+  "massive": false,
+  "order": 66
+}

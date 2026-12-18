@@ -1,0 +1,18 @@
+{
+  "name": "Frost Grip",
+  "wand": "runemagic:andesite",
+  "role": "control",
+  "lore": "The floor says wait.",
+  "text": "Everyone around you is rooted.",
+  "teaches": "A shaft keeps the direction, so Frost turns counter-clockwise: it holds instead of hurting.",
+  "grid": [
+    ". core .",
+    ". sphere .",
+    ". shaft .",
+    ". frost .",
+    ". . .",
+    ". . ."
+  ],
+  "massive": false,
+  "order": 1
+}

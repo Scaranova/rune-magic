@@ -1,0 +1,1 @@
+{ "name": "OnRedstone", "family": "trigger", "stress": 10, "trigger": "on_redstone" }

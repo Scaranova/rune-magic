@@ -1,0 +1,5 @@
+{
+  "name": "Escapement", "family": "trigger", "stress": 44, "trigger": "escapement",
+  "stats": { "beats": { "base": 5, "exp": 0.3 }, "beat_ticks": { "base": 12, "exp": -0.5 }, "beat_total": 1.5 },
+  "ccw": { "from_wand": 1 }
+}

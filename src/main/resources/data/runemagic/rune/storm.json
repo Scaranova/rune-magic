@@ -1,0 +1,6 @@
+{
+  "name": "Storm", "family": "element", "stress": 26,
+  "cw":  { "damage": { "base": 6, "exp": -0.7 }, "knockback": { "base": 1, "exp": -0.5 }, "chain_targets": { "base": 2, "exp": -0.3 },
+           "chain_damage_factor": { "base": 0.5, "exp": 0 }, "chain_radius": { "base": 4, "exp": 0 } },
+  "ccw": { "damage": { "base": 4, "exp": -0.7 }, "pull": { "base": 1, "exp": -0.5 } }
+}

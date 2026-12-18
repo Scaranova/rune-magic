@@ -1,0 +1,17 @@
+{
+  "name": "Bellows",
+  "wand": "runemagic:andesite",
+  "role": "control",
+  "lore": "The forge breathes out. Stand elsewhere.",
+  "text": "A cone that shoves everyone back twice as hard as either rune alone.",
+  "grid": [
+    ". core .",
+    ". cone storm",
+    ". earth .",
+    ". range .",
+    ". . .",
+    ". . ."
+  ],
+  "massive": false,
+  "order": 24
+}

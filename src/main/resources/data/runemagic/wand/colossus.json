@@ -1,0 +1,78 @@
+{
+  "cast_time_mult": 1.3,
+  "name": "Colossus Wand",
+  "width": 7,
+  "height": 8,
+  "core": {
+    "row": 3,
+    "col": 3
+  },
+  "slots": [
+    ". . # # # . .",
+    ". # # # # # .",
+    ". # # # # # .",
+    "# # # C # # #",
+    ". # # # # # .",
+    ". # # # # # .",
+    ". . # # # . .",
+    ". . . # . . ."
+  ],
+  "rpm": 32,
+  "capacity": 800,
+  "mana_capacity": 5000,
+  "material": "brass",
+  "damage_cap": 420,
+  "summary": "The late-game wand: four branches from a central core and every Shape at giant size. The caster can barely walk while casting.",
+  "delivery": "direct",
+  "applies_to": "all_stages",
+  "friendly_fire": true,
+  "include_caster": false,
+  "share_shield": false,
+  "delivery_stats": {
+    "caster_slow": {
+      "base": 0.6,
+      "exp": 0
+    }
+  },
+  "shapes": {
+    "runemagic:point": {
+      "multiply": {
+        "range": 1.25
+      },
+      "text": "Same as the brass wand, longer."
+    },
+    "runemagic:line": {
+      "multiply": {
+        "range": 1.25,
+        "width": 2
+      },
+      "text": "Same as the brass wand, longer and twice as wide."
+    },
+    "runemagic:cone": {
+      "multiply": {
+        "range": 1.5
+      },
+      "text": "Same as the brass wand, much longer."
+    },
+    "runemagic:sphere": {
+      "multiply": {
+        "radius": 1.5
+      },
+      "text": "Centred on the caster, half again as large."
+    },
+    "runemagic:chain": {
+      "multiply": {
+        "range": 1.25,
+        "jump_range": 1.25
+      },
+      "text": "Same as the brass wand, longer jumps."
+    },
+    "runemagic:trap": {
+      "multiply": {
+        "radius": 1.5,
+        "trigger_radius": 1.25
+      },
+      "text": "Same as the brass wand, bigger blast."
+    }
+  }
+}

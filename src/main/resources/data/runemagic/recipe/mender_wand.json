@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": {
+      "item": "minecraft:glistering_melon_slice"
+    },
+    "H": {
+      "item": "minecraft:honeycomb"
+    },
+    "V": {
+      "item": "create:veridium"
+    },
+    "B": {
+      "item": "create:brass_ingot"
+    }
+  },
+  "pattern": [
+    " M ",
+    "HVH",
+    " B "
+  ],
+  "result": {
+    "id": "runemagic:mender_wand",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Kiln Heart",
+  "wand": "runemagic:andesite",
+  "role": "massive",
+  "lore": "For one breath you are the furnace and everyone else is the ore.",
+  "text": "A ring of tripled fire around you, then the same ring again.",
+  "grid": [
+    ". core .",
+    "power sphere fire",
+    ". fire .",
+    ". echo .",
+    ". fire .",
+    ". . ."
+  ],
+  "massive": true,
+  "order": 19
+}

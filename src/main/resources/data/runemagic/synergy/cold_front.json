@@ -1,0 +1,12 @@
+{
+  "runes": [
+    "runemagic:frost",
+    "runemagic:sphere"
+  ],
+  "name": "Cold Front",
+  "multiply": {
+    "radius": 0.1,
+    "duration_seconds": 0.15
+  },
+  "description": "Cold spreads evenly: 10 % wider, and the chill lasts 15 % longer."
+}

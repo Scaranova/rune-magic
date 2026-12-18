@@ -1,0 +1,12 @@
+{
+  "runes": [
+    "runemagic:storm",
+    "runemagic:chain"
+  ],
+  "name": "Live Wire",
+  "multiply": {
+    "jump_range": 0.25,
+    "chain_radius": 0.25
+  },
+  "description": "Lightning knows the way: it jumps 25 % further."
+}

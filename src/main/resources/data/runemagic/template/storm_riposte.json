@@ -1,0 +1,18 @@
+{
+  "name": "Storm Riposte",
+  "wand": "runemagic:blade",
+  "role": "massive",
+  "lore": "Go on. Hit me.",
+  "text": "Parry: the next one to hit you takes tripled lightning and is rooted. Your own next blow bursts around its victim.",
+  "grid": [
+    ". core trap",
+    "storm sphere storm",
+    "range . shaft",
+    "earth frost storm",
+    ". power .",
+    ". shaft .",
+    ". storm ."
+  ],
+  "massive": true,
+  "order": 46
+}

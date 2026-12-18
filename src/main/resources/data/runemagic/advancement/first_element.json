@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "id": "runemagic:fire_rune"
+    },
+    "title": {
+      "translate": "advancement.runemagic.first_element"
+    },
+    "description": {
+      "translate": "advancement.runemagic.first_element.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "element": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:fire_rune",
+              "runemagic:frost_rune",
+              "runemagic:storm_rune",
+              "runemagic:earth_rune",
+              "runemagic:life_rune",
+              "runemagic:void_rune"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "runemagic:first_wand"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Ricochet", "family": "modifier", "stress": 24,
+  "stats": { "bounce_gain": 0.25 },
+  "add": { "bounces": 2 }
+}

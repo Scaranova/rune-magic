@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": {
+      "item": "create:sturdy_sheet"
+    },
+    "O": {
+      "item": "create:powdered_obsidian"
+    },
+    "P": {
+      "item": "create:polished_rose_quartz"
+    },
+    "B": {
+      "item": "create:brass_ingot"
+    }
+  },
+  "pattern": [
+    "SOS",
+    " P ",
+    " B "
+  ],
+  "result": {
+    "id": "runemagic:ward_wand",
+    "count": 1
+  }
+}

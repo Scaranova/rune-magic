@@ -1,0 +1,18 @@
+{
+  "name": "Dragon's Exhale",
+  "wand": "runemagic:brass",
+  "role": "massive",
+  "lore": "Someone taught a forge to be angry.",
+  "text": "A long cone of fourfold fire. The ground under the first creature hit bursts and scatters its neighbours. Breath and burst both come twice.",
+  "grid": [
+    ". . core . .",
+    ". power cone fire .",
+    ". shaft fire power .",
+    ". fire range fire .",
+    ". . on_hit echo .",
+    ". earth sphere . .",
+    ". . echo . ."
+  ],
+  "massive": true,
+  "order": 27
+}

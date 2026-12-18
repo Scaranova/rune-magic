@@ -1,0 +1,7 @@
+{
+  "tag": "minecraft:arthropod",
+  "multipliers": {
+    "runemagic:fire": 1.25,
+    "runemagic:earth": 1.25
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "elements": [
+    "runemagic:fire",
+    "runemagic:earth"
+  ],
+  "name": "Slag",
+  "applies_to": "target",
+  "stats": {
+    "armour_reduction": {
+      "base": 4,
+      "exp": -0.5
+    },
+    "slow": {
+      "base": 0.2,
+      "exp": -0.5
+    },
+    "duration_seconds": {
+      "base": 4,
+      "exp": -0.7
+    }
+  },
+  "description": "Molten grit softens armour and weighs the target down.",
+  "mark_seconds": 4
+}

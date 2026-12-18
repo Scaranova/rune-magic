@@ -1,0 +1,19 @@
+{
+  "name": "Standing Storm",
+  "wand": "runemagic:brass",
+  "role": "pve_clear",
+  "lore": "It stays where you leave it.",
+  "text": "Chills a spot, then lightning strikes it from the sky, beat after beat, hardest at the end.",
+  "teaches": "Escapement with Zenith: a storm that holds a place.",
+  "grid": [
+    ". . core . .",
+    ". . point frost .",
+    ". . escapement . .",
+    ". duration sphere storm .",
+    ". . zenith power .",
+    ". . . storm .",
+    ". . . . ."
+  ],
+  "massive": false,
+  "order": 79
+}

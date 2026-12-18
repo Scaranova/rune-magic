@@ -1,0 +1,19 @@
+{
+  "name": "Collapse Shell",
+  "wand": "runemagic:artillery",
+  "role": "massive",
+  "lore": "It lands softly. That is the bad part.",
+  "text": "One heavy shell. Where it lands everything is dragged in and silenced; a second later the spot goes up in fivefold fire, then again at full strength.",
+  "grid": [
+    ". . core . .",
+    ". . large_cog_half . .",
+    ". shaft sphere . .",
+    ". after_delay void echo void",
+    ". sphere . . .",
+    ". fire echo fire .",
+    "fire shaft fire power fire",
+    ". . echo . ."
+  ],
+  "massive": true,
+  "order": 35
+}

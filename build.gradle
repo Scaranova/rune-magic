@@ -1,0 +1,141 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = mod_version
+base.archivesName = "runemagic-neoforge-${minecraft_version}"
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// The rules engine lives in its own source set whose compile classpath is Gson only:
+// the compiler itself guarantees it never imports net.minecraft or NeoForge.
+sourceSets {
+    engine
+    // In-game tests (./gradlew runGameTestServer). Only loaded by that run; never part of the jar.
+    gametest {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { name = 'Create'; url = 'https://maven.createmod.net' } }
+        filter { includeGroup 'com.simibubi.create' }
+    }
+    exclusiveContent {
+        forRepository { maven { name = 'JEI'; url = 'https://maven.blamejared.com' } }
+        filter { includeGroup 'mezz.jei' }
+    }
+}
+
+// Create, the whole jar as players install it: its bundled Flywheel/Ponder/Registrate (META-INF/jarjar) are extracted
+// for dev runs only.
+configurations { createMod { transitive = false } }
+def createJar = configurations.createMod
+def extractCreateDeps = tasks.register('extractCreateDeps', Sync) {
+    from({ zipTree(createJar.singleFile) }) {
+        include 'META-INF/jarjar/*.jar'
+        eachFile { path = name }
+    }
+    includeEmptyDirs = false
+    into layout.buildDirectory.dir('createDeps')
+}
+
+// Runtime-only mods for dev runs, kept out of the published POM.
+configurations {
+    localRuntime.extendsFrom createMod
+    compileOnly.extendsFrom createMod
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+neoForge {
+    version = neo_version
+    addModdingDependenciesTo sourceSets.gametest
+
+    mods {
+        runemagic {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.engine
+        }
+        // The same mod plus the test classes and their structure.
+        runemagicGameTest {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.engine
+            sourceSet sourceSets.gametest
+        }
+    }
+
+    runs {
+        configureEach { jvmArgument '-Xmx2G' }
+        server { server(); programArgument '--nogui'; loadedMods = [mods.runemagic] }
+        client {
+            client()
+            loadedMods = [mods.runemagic]
+            // Scripted M1 smoke test: ./gradlew runClient -Psmoke=<report file> -PsmokeWorld=<save name>
+            if (project.hasProperty('smoke')) {
+                systemProperty 'runemagic.smoke', project.property('smoke')
+                programArguments.addAll '--quickPlaySingleplayer', project.property('smokeWorld')
+            }
+            // Dev only: joins a server and casts by the real keys, -Pmpshoot=<output dir> -Pquickjoin=<host:port>
+            if (project.hasProperty('mpshoot')) {
+                systemProperty 'runemagic.mpshoot', project.property('mpshoot')
+                programArguments.addAll '--quickPlayMultiplayer', project.property('quickjoin'), '--width', '1280', '--height', '720'
+            }
+            // Scripted effect-style screenshots: ./gradlew runClient -Pvfxshoot=<output dir>
+            if (project.hasProperty('vfxshoot')) {
+                systemProperty 'runemagic.vfxshoot', project.property('vfxshoot')
+                // -Pvfxonly=massive: only the massive cinematics and the round-2 gaps
+                if (project.hasProperty('vfxonly')) systemProperty 'runemagic.vfxshoot.only', project.property('vfxonly')
+                // -Pvfxstyle=chase: every cinematic in this camera style
+                if (project.hasProperty('vfxstyle')) systemProperty 'runemagic.vfxshoot.style', project.property('vfxstyle')
+                programArguments.addAll '--width', '1280', '--height', '720'
+            }
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            gameDirectory = file('run/gametest')
+            loadedMods = [mods.runemagicGameTest]
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'runemagic'
+        }
+    }
+
+}
+
+dependencies {
+    // Shipped by Minecraft 1.21.1 at runtime; never bundled.
+    engineCompileOnly "com.google.code.gson:gson:${gson_version}"
+    implementation sourceSets.engine.output
+
+    createMod "com.simibubi.create:create-${minecraft_version}:${create_version}@jar"
+    // JEI is optional: compiled against its jar, only loaded when JEI is installed.
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}@jar"
+    localRuntime fileTree(extractCreateDeps.map { it.destinationDir }) { include '*.jar' builtBy extractCreateDeps }
+
+    testImplementation sourceSets.engine.output
+    testImplementation "com.google.code.gson:gson:${gson_version}"
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test { useJUnitPlatform() }
+
+// Fills ${mod_version} in neoforge.mods.toml.
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var props = [mod_version: mod_version]
+    inputs.properties props
+    expand props
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+jar {
+    from sourceSets.engine.output
+    from('LICENSE') { into 'META-INF' }
+}

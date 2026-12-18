@@ -1,0 +1,26 @@
+{
+  "elements": [
+    "runemagic:frost",
+    "runemagic:storm"
+  ],
+  "name": "Freezing Chain Lightning",
+  "applies_to": "chain",
+  "stats": {
+    "damage": {
+      "base": 3,
+      "exp": -0.7
+    },
+    "chain_targets": 3,
+    "jump_range": 4,
+    "slow": {
+      "base": 0.5,
+      "exp": -0.5
+    },
+    "duration_seconds": {
+      "base": 2,
+      "exp": -0.7
+    }
+  },
+  "description": "Lightning jumps from the target to the nearest hostiles and chills each of them.",
+  "mark_seconds": 4
+}

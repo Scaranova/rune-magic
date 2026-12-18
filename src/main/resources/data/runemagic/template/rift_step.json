@@ -1,0 +1,17 @@
+{
+  "name": "Rift Step",
+  "wand": "runemagic:andesite",
+  "role": "utility",
+  "lore": "One tooth of the gear skips, and so do you.",
+  "text": "A dart of void that also carries you up to 5 blocks along your aim.",
+  "grid": [
+    ". core .",
+    ". point range",
+    ". void .",
+    ". . .",
+    ". . .",
+    ". . ."
+  ],
+  "massive": false,
+  "order": 22
+}

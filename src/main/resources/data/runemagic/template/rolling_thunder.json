@@ -1,0 +1,19 @@
+{
+  "name": "Rolling Thunder",
+  "wand": "runemagic:artillery",
+  "role": "massive",
+  "lore": "The road ahead is being cleared. All of it.",
+  "text": "Six shells walk forward from the spot along your aim. Each skips on and knocks aside all it crosses, twice.",
+  "grid": [
+    ". shaft core . .",
+    ". shaft . power .",
+    ". large_cog_half . earth .",
+    ". shaft . echo earth",
+    ". line . split .",
+    ". shaft split line .",
+    "echo storm split earth split",
+    ". . storm . ."
+  ],
+  "massive": true,
+  "order": 36
+}

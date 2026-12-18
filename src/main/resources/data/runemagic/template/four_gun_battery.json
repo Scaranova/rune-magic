@@ -1,0 +1,17 @@
+{
+  "name": "Four-Gun Battery",
+  "wand": "runemagic:sentinel",
+  "role": "pve_clear",
+  "lore": "It counts to four and starts again.",
+  "text": "The drone fires lightning, fire, frost and stone bolts in turn.",
+  "teaches": "The Sentinel Wand's drone fires one branch at a time.",
+  "grid": [
+    "fire point core point storm",
+    ". . shaft point .",
+    ". . point shaft .",
+    ". . shaft earth .",
+    ". . frost . ."
+  ],
+  "massive": false,
+  "order": 14
+}

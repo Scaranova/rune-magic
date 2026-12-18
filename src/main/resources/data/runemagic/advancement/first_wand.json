@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "runemagic:andesite_wand"
+    },
+    "title": {
+      "translate": "advancement.runemagic.first_wand"
+    },
+    "description": {
+      "translate": "advancement.runemagic.first_wand.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "wand": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:andesite_wand"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "runemagic:root"
+}

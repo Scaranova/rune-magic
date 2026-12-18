@@ -1,0 +1,16 @@
+{
+  "reference_rpm": 32, "min_rpm": 16, "max_rpm": 256,
+  "strength_exponent": 0.75, "cost_exponent": 1.3,
+  "stress_per_mana": 4,
+  "damage_growth_from": 32, "damage_growth_exponent": 0.48,
+  "polished_stress_mult": 0.8,
+  "mana_label": "honey", "mana_unit": "mB",
+  "massive_fraction": 0.75,
+  "overcharge_fraction": 0.95,
+  "overcharge": {"damage": 0.15, "heal": 0.15, "drain": 0.15, "shield": 0.15, "impact": 0.15, "crush": 0.15, "range": 0.05, "radius": 0.05},
+  "overcharge_cast_time_mult": 1.15, "overcharge_cooldown_mult": 2,
+  "cast_time": {
+    "points": [[64, 0.4], [128, 1.0], [200, 1.8], [400, 2.2]],
+    "massive_points": [[200, 2.5], [640, 4.0]]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Frost", "family": "element", "stress": 22,
+  "cw":  { "damage": { "base": 5, "exp": -0.7 }, "slow": { "base": 0.4, "exp": -0.5 }, "duration_seconds": { "base": 4, "exp": -0.7 } },
+  "ccw": { "root_seconds": { "base": 2, "exp": -0.7 } }
+}

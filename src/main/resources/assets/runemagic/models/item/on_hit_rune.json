@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "runemagic:item/on_hit_rune"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "runemagic:polished": 1
+      },
+      "model": "runemagic:item/on_hit_rune_polished"
+    }
+  ]
+}

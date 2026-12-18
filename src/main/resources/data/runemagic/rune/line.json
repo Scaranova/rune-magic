@@ -1,0 +1,4 @@
+{
+  "name": "Line", "family": "shape", "stress": 14,
+  "stats": { "range": { "base": 12, "exp": 0.6 }, "width": { "base": 1, "exp": -0.3 } }
+}

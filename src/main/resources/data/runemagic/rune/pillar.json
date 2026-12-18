@@ -1,0 +1,4 @@
+{
+  "name": "Pillar", "family": "shape", "stress": 28,
+  "stats": { "range": { "base": 10, "exp": 0.6 }, "radius": { "base": 2.2, "exp": -0.25 }, "height": 8, "telegraph_ticks": 10 }
+}

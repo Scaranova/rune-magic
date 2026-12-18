@@ -1,0 +1,19 @@
+{
+  "name": "Winter Citadel",
+  "wand": "runemagic:ward",
+  "role": "massive",
+  "lore": "No one storms this house.",
+  "text": "A dome heals and shields your allies and roots whoever breaks in; a wall of lightning throws attackers back; a threshold of fire burns the first to cross it. The dome's echo heals and shields a second time.",
+  "teaches": "Three barriers at once, each with its own job.",
+  "grid": [
+    "fire trap core line storm",
+    ". life sphere storm .",
+    ". earth life echo .",
+    ". echo duration . .",
+    ". . shaft . .",
+    ". . frost . .",
+    ". . power . ."
+  ],
+  "massive": true,
+  "order": 17
+}

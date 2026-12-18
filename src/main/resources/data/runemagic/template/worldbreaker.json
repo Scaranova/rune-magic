@@ -1,0 +1,20 @@
+{
+  "name": "Worldbreaker",
+  "wand": "runemagic:colossus",
+  "role": "massive",
+  "lore": "The map will need correcting.",
+  "text": "Everything around you is dragged in, frozen in place and silenced while stone shields you; a second later fire and lightning go off all around you, then again as an echo.",
+  "teaches": "A slow pull, then the blast.",
+  "grid": [
+    ". . echo storm echo . .",
+    ". range . . storm power .",
+    ". sphere shaft shaft . fire .",
+    "frost range . core . shaft storm",
+    ". frost void . . fire .",
+    ". void shaft earth after_delay sphere .",
+    ". . earth frost . . .",
+    ". . . . . . ."
+  ],
+  "massive": true,
+  "order": 15
+}

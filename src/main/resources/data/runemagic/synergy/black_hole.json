@@ -1,0 +1,12 @@
+{
+  "runes": [
+    "runemagic:void",
+    "runemagic:gravity_well"
+  ],
+  "name": "Black Hole",
+  "multiply": {
+    "well_pull": 0.15,
+    "well_seconds": 0.15
+  },
+  "description": "The well deepens: it pulls 15 % harder and 15 % longer."
+}

@@ -1,0 +1,5 @@
+{
+  "item": "create:honey_bucket",
+  "amount": 1000,
+  "returns": "minecraft:bucket"
+}

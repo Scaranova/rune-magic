@@ -1,0 +1,20 @@
+{
+  "elements": [
+    "runemagic:storm",
+    "runemagic:earth"
+  ],
+  "name": "Magnetise",
+  "applies_to": "area",
+  "stats": {
+    "pull": {
+      "base": 1.5,
+      "exp": -0.5
+    },
+    "radius": {
+      "base": 4,
+      "exp": -0.5
+    }
+  },
+  "description": "The target becomes a lodestone: hostiles around are pulled to it.",
+  "mark_seconds": 4
+}

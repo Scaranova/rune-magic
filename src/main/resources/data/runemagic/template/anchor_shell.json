@@ -1,0 +1,19 @@
+{
+  "name": "Anchor Shell",
+  "wand": "runemagic:artillery",
+  "role": "control",
+  "lore": "Stay. Good.",
+  "text": "One shell that pulls a distant crowd together, silences it and pins it there.",
+  "grid": [
+    ". . core . .",
+    ". . large_cog_half . .",
+    ". . sphere void .",
+    ". . frost . .",
+    ". . range . .",
+    ". . . . .",
+    ". . . . .",
+    ". . . . ."
+  ],
+  "massive": false,
+  "order": 37
+}

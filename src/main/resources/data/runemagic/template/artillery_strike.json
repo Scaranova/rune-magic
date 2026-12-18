@@ -1,0 +1,19 @@
+{
+  "name": "Artillery Strike",
+  "wand": "runemagic:artillery",
+  "role": "massive",
+  "lore": "You name the place. The sky does the rest.",
+  "text": "Marks a spot with a brass flare; 1.5 seconds later eight shells fall around it, one every fifth of a second. Each bursts in fire and throws everyone near it back. The three heaviest cook off a second time.",
+  "grid": [
+    ". . core . .",
+    ". . large_cog_half . .",
+    ". . sphere . .",
+    "split fire split fire .",
+    ". echo earth sphere .",
+    ". split sphere fire .",
+    "fire shaft earth split earth",
+    ". . split . ."
+  ],
+  "massive": true,
+  "order": 18
+}

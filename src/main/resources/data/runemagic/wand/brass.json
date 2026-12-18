@@ -1,0 +1,23 @@
+{
+  "name": "Brass Wand",
+  "width": 5,
+  "height": 7,
+  "core": {
+    "row": 0,
+    "col": 2
+  },
+  "slots": [
+    ". # C # .",
+    ". # # # .",
+    ". # # # .",
+    "# # # # #",
+    ". # # # .",
+    ". # # # .",
+    ". . # . ."
+  ],
+  "rpm": 32,
+  "capacity": 512,
+  "mana_capacity": 2000,
+  "material": "brass",
+  "damage_cap": 240
+}

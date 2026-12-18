@@ -1,0 +1,17 @@
+{
+  "name": "Updraft",
+  "wand": "runemagic:andesite",
+  "role": "control",
+  "lore": "A cellar door opens the wrong way.",
+  "text": "A burst of stone around you that tosses everyone nearby into the air.",
+  "grid": [
+    ". core .",
+    ". sphere uplift",
+    ". earth .",
+    ". . .",
+    ". . .",
+    ". . ."
+  ],
+  "massive": false,
+  "order": 65
+}

@@ -1,0 +1,16 @@
+{
+  "blend": {"func": "add", "srcrgb": "one", "dstrgb": "zero"},
+  "vertex": "runemagic:post_quad",
+  "fragment": "runemagic:post_glow",
+  "attributes": ["Position"],
+  "samplers": [{"name": "DiffuseSampler"}, {"name": "BeforeSampler"}],
+  "uniforms": [
+    {"name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]},
+    {"name": "InSize", "type": "float", "count": 2, "values": [1.0, 1.0]},
+    {"name": "OutSize", "type": "float", "count": 2, "values": [1.0, 1.0]},
+    {"name": "Extract", "type": "float", "count": 1, "values": [0.0]},
+    {"name": "Rays", "type": "float", "count": 1, "values": [0.0]},
+    {"name": "Dir", "type": "float", "count": 2, "values": [0.0, 0.0]},
+    {"name": "Light", "type": "float", "count": 2, "values": [0.0, 0.0]}
+  ]
+}

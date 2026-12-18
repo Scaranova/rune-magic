@@ -1,0 +1,24 @@
+{
+  "pattern": [
+    "  C",
+    " B ",
+    "S  "
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "create:precision_mechanism"
+    },
+    "B": {
+      "item": "create:brass_ingot"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "runemagic:brass_wand",
+    "count": 1
+  }
+}

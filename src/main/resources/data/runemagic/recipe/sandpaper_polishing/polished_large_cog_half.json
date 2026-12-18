@@ -1,0 +1,16 @@
+{
+  "type": "create:sandpaper_polishing",
+  "ingredients": [
+    {
+      "item": "runemagic:large_cog_half"
+    }
+  ],
+  "results": [
+    {
+      "id": "runemagic:large_cog_half",
+      "components": {
+        "runemagic:polished": {}
+      }
+    }
+  ]
+}

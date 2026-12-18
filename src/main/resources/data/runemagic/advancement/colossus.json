@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "runemagic:colossus_wand"
+    },
+    "title": {
+      "translate": "advancement.runemagic.colossus"
+    },
+    "description": {
+      "translate": "advancement.runemagic.colossus.desc"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "wand": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:colossus_wand"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "runemagic:brass"
+}

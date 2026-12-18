@@ -1,0 +1,20 @@
+{
+  "name": "Siege Barrage",
+  "wand": "runemagic:artillery",
+  "role": "massive",
+  "lore": "Three arguments, one conclusion.",
+  "text": "Three shells fall together: one drags the crowd in and shocks it, one sets it ablaze, one roots the survivors. The first two strike again as echoes.",
+  "teaches": "Three shells from one x0.5 cog.",
+  "grid": [
+    ". . core shaft .",
+    ". storm . large_cog_half .",
+    ". void sphere shaft .",
+    ". echo . shaft .",
+    ". frost sphere shaft .",
+    ". fire power sphere .",
+    "fire duration fire echo fire",
+    ". . echo . ."
+  ],
+  "massive": true,
+  "order": 16
+}

@@ -1,0 +1,12 @@
+{
+  "runes": [
+    "runemagic:life",
+    "runemagic:point"
+  ],
+  "name": "Steady Hand",
+  "multiply": {
+    "heal": 0.12,
+    "drain": 0.12
+  },
+  "description": "One patient, full attention: 12 % more healing or draining."
+}

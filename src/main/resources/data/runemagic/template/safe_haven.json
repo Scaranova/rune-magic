@@ -1,0 +1,19 @@
+{
+  "name": "Safe Haven",
+  "wand": "runemagic:ward",
+  "role": "support",
+  "lore": "Come in, shut the cold out.",
+  "text": "A dome that heals and shields you and your allies, and slows enemies who step in.",
+  "teaches": "The Ward Wand leaves its Shapes standing. Its slow core makes them strong.",
+  "grid": [
+    ". . core . .",
+    ". . sphere . .",
+    ". . life . .",
+    ". . earth . .",
+    ". . duration . .",
+    ". . . . .",
+    ". . . . ."
+  ],
+  "massive": false,
+  "order": 11
+}

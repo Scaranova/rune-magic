@@ -1,0 +1,24 @@
+{
+  "elements": [
+    "runemagic:fire",
+    "runemagic:storm"
+  ],
+  "name": "Overload",
+  "applies_to": "area",
+  "stats": {
+    "damage": {
+      "base": 5,
+      "exp": -0.7
+    },
+    "knockback": {
+      "base": 1.5,
+      "exp": -0.5
+    },
+    "radius": {
+      "base": 2.5,
+      "exp": -0.5
+    }
+  },
+  "description": "A spark burst hurts and throws back hostiles; it never breaks blocks.",
+  "mark_seconds": 4
+}

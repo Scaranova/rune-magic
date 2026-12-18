@@ -1,0 +1,6 @@
+{
+  "tag": "minecraft:raiders",
+  "multipliers": {
+    "runemagic:void": 1.25
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Lightning Lance",
+  "wand": "runemagic:andesite",
+  "role": "pvp_duel",
+  "lore": "Straight to the point.",
+  "text": "A long, thin beam of lightning. Compare it with Slow Burn.",
+  "teaches": "A large cog x2: twice the speed, more reach, less force.",
+  "grid": [
+    ". core .",
+    ". large_cog_double .",
+    ". line .",
+    ". shaft .",
+    ". storm .",
+    ". range ."
+  ],
+  "massive": false,
+  "order": 4
+}

@@ -1,0 +1,78 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "runemagic:blank_rune"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "runemagic:on_expiry_rune"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "runemagic:incomplete_rune"
+        },
+        {
+          "item": "minecraft:phantom_membrane"
+        }
+      ],
+      "results": [
+        {
+          "id": "runemagic:incomplete_rune"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "runemagic:incomplete_rune"
+        },
+        {
+          "item": "create:clutch"
+        }
+      ],
+      "results": [
+        {
+          "id": "runemagic:incomplete_rune"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "runemagic:incomplete_rune"
+        }
+      ],
+      "results": [
+        {
+          "id": "runemagic:incomplete_rune"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "runemagic:incomplete_rune"
+        },
+        {
+          "item": "create:sand_paper"
+        }
+      ],
+      "results": [
+        {
+          "id": "runemagic:incomplete_rune"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "runemagic:incomplete_rune"
+  }
+}

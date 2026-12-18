@@ -1,0 +1,18 @@
+{
+  "name": "Crimson Harvest",
+  "wand": "runemagic:blade",
+  "role": "massive",
+  "lore": "Reap what they have sown.",
+  "text": "Your next swing is a wide scythe that drains everyone it crosses, twice at full strength. The next one to strike you is rooted.",
+  "grid": [
+    ". core .",
+    ". cone echo",
+    ". echo life",
+    ". life power",
+    ". trap .",
+    ". frost .",
+    ". . ."
+  ],
+  "massive": true,
+  "order": 45
+}

@@ -1,0 +1,16 @@
+{
+  "elements": [
+    "runemagic:fire",
+    "runemagic:fire"
+  ],
+  "name": "Thermal Shock",
+  "applies_to": "target",
+  "stats": {
+    "damage": {
+      "base": 5,
+      "exp": -0.7
+    }
+  },
+  "description": "Heat poured in and torn out at once.",
+  "mark_seconds": 4
+}

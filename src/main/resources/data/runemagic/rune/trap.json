@@ -1,0 +1,4 @@
+{
+  "name": "Trap", "family": "shape", "stress": 18,
+  "stats": { "range": { "base": 5, "exp": 0.5 }, "trigger_radius": { "base": 1.5, "exp": -0.3 }, "radius": { "base": 2.5, "exp": -0.5 }, "arm_seconds": { "base": 1, "exp": -0.5 }, "lifetime_seconds": { "base": 30, "exp": -0.7 } }
+}

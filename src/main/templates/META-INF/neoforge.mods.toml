@@ -1,0 +1,35 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "runemagic"
+version = "${mod_version}"
+displayName = "Rune Magic"
+authors = "Scaranova"
+credits = "Built by Scaranova. Built on Create by the Create team (simibubi and contributors)."
+description = "Magic built out of Create machinery. Press and deploy runes, mesh them as a gear train on a wand grid, fuel the wand with honey and cast. Speed trades range for force, direction sets polarity, stress sets the cost. 9 wands, 79 ready-made spells."
+
+[[mixins]]
+config = "runemagic.mixins.json"
+
+[[dependencies.runemagic]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.228,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.runemagic]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.runemagic]]
+modId = "create"
+type = "required"
+versionRange = "[6.0.10,)"
+ordering = "AFTER"
+side = "BOTH"

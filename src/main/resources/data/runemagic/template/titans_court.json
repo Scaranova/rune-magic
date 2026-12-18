@@ -1,0 +1,19 @@
+{
+  "name": "Titan's Court",
+  "wand": "runemagic:colossus",
+  "role": "massive",
+  "lore": "Kneel. It is easier from there.",
+  "text": "A tripled shield for you, renewed once at full strength; a chain that drains a whole pack, twice; a wide fault of stone and lightning ahead.",
+  "grid": [
+    ". . storm shaft storm . .",
+    ". earth range earth . power .",
+    ". . earth line shaft chain .",
+    ". . shaft core . shaft life",
+    ". earth sphere . . life .",
+    ". range shaft echo earth echo .",
+    ". . duration earth . . .",
+    ". . . echo . . ."
+  ],
+  "massive": true,
+  "order": 60
+}

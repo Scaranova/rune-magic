@@ -1,0 +1,19 @@
+{
+  "name": "Sky Battery",
+  "wand": "runemagic:artillery",
+  "role": "pve_clear",
+  "lore": "The guns have moved upstairs.",
+  "text": "Split shells of fire leave a point above your head, one after another, each onto its own spot about your aim. Not a barrage: you see them go.",
+  "grid": [
+    ". . core . .",
+    ". . sphere zenith .",
+    ". split fire . .",
+    ". . . . .",
+    ". . . . .",
+    ". . . . .",
+    ". . . . .",
+    ". . . . ."
+  ],
+  "massive": false,
+  "order": 68
+}

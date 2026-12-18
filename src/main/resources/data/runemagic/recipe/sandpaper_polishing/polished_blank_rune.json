@@ -1,0 +1,13 @@
+{
+  "type": "create:sandpaper_polishing",
+  "ingredients": [
+    {
+      "item": "runemagic:blank_rune"
+    }
+  ],
+  "results": [
+    {
+      "id": "runemagic:polished_blank_rune"
+    }
+  ]
+}

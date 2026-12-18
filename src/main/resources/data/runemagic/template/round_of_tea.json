@@ -1,0 +1,19 @@
+{
+  "name": "Round of Tea",
+  "wand": "runemagic:mender",
+  "role": "support",
+  "lore": "One for you, and one for you.",
+  "text": "A doubled heal that passes from ally to ally.",
+  "teaches": "The Mender Wand reaches allies first.",
+  "grid": [
+    ". core .",
+    ". chain .",
+    ". life .",
+    ". shaft .",
+    ". life .",
+    ". . .",
+    ". . ."
+  ],
+  "massive": false,
+  "order": 13
+}

@@ -1,0 +1,4 @@
+{
+  "name": "Range", "family": "modifier", "stress": 12,
+  "multiply": { "range": 0.3, "radius": 0.2, "trigger_radius": 0.2, "jump_range": 0.2, "well_radius": 0.2 }
+}

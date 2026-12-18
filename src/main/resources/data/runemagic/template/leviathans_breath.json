@@ -1,0 +1,19 @@
+{
+  "name": "Leviathan's Breath",
+  "wand": "runemagic:colossus",
+  "role": "massive",
+  "lore": "Something very old has noticed you.",
+  "text": "A giant cone of killing cold that drags its victims back toward you and silences them; the first one hit becomes a burst of ice and lightning.",
+  "grid": [
+    ". . . . . . .",
+    ". . frost storm frost echo .",
+    ". . . . storm shaft .",
+    ". . . core . sphere frost",
+    ". void range cone power on_hit .",
+    ". . echo frost power . .",
+    ". . frost void frost . .",
+    ". . . frost . . ."
+  ],
+  "massive": true,
+  "order": 59
+}

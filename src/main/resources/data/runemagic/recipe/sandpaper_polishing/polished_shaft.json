@@ -1,0 +1,16 @@
+{
+  "type": "create:sandpaper_polishing",
+  "ingredients": [
+    {
+      "item": "runemagic:shaft"
+    }
+  ],
+  "results": [
+    {
+      "id": "runemagic:shaft",
+      "components": {
+        "runemagic:polished": {}
+      }
+    }
+  ]
+}

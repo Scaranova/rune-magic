@@ -1,0 +1,7 @@
+{
+  "tag": "minecraft:undead",
+  "multipliers": {
+    "runemagic:fire": 1.25,
+    "runemagic:life": 0.5
+  }
+}

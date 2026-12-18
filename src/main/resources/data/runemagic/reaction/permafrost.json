@@ -1,0 +1,24 @@
+{
+  "elements": [
+    "runemagic:frost",
+    "runemagic:earth"
+  ],
+  "name": "Permafrost",
+  "applies_to": "target",
+  "stats": {
+    "root_seconds": {
+      "base": 1.25,
+      "exp": -0.7
+    },
+    "armour_reduction": {
+      "base": 2,
+      "exp": -0.5
+    },
+    "duration_seconds": {
+      "base": 3,
+      "exp": -0.7
+    }
+  },
+  "description": "The target is frozen to the ground with brittle armour.",
+  "mark_seconds": 4
+}

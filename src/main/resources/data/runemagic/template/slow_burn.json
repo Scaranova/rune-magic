@@ -1,0 +1,18 @@
+{
+  "name": "Slow Burn",
+  "wand": "runemagic:andesite",
+  "role": "pvp_duel",
+  "lore": "Late, but it means it.",
+  "text": "A short, heavy fire bolt.",
+  "teaches": "A large cog x0.5: half the speed, more force, less reach.",
+  "grid": [
+    ". core .",
+    ". large_cog_half .",
+    ". point .",
+    ". shaft .",
+    ". fire .",
+    ". power ."
+  ],
+  "massive": false,
+  "order": 3
+}

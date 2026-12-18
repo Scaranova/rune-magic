@@ -1,0 +1,18 @@
+{
+  "name": "First Spark",
+  "wand": "runemagic:andesite",
+  "role": "pve_clear",
+  "lore": "Everyone starts with one gear and one flame.",
+  "text": "A bolt of fire.",
+  "teaches": "A Shape, then an Element.",
+  "grid": [
+    ". core .",
+    ". point .",
+    ". fire .",
+    ". . .",
+    ". . .",
+    ". . ."
+  ],
+  "massive": false,
+  "order": 0
+}

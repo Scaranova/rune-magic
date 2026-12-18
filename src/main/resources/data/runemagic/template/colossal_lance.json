@@ -1,0 +1,18 @@
+{
+  "name": "Colossal Lance",
+  "wand": "runemagic:brass",
+  "role": "massive",
+  "lore": "Three storeys of floor, delivered upward.",
+  "text": "A double stack of Uplift under a wide column of stone: everything standing on the aimed ground is struck with crushing force and hurled skyward, and the column rises a second time a moment later. Players are thrown like mobs, half as hard by the second rise, and the fall can kill.",
+  "grid": [
+    ". . core . .",
+    ". . pillar uplift .",
+    ". . earth echo .",
+    ". . range uplift .",
+    ". . earth . .",
+    ". . . . .",
+    ". . . . ."
+  ],
+  "massive": true,
+  "order": 64
+}

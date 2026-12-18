@@ -1,0 +1,16 @@
+{
+  "name": "Watchtower",
+  "wand": "runemagic:sentinel",
+  "role": "pve_clear",
+  "lore": "Someone has to stay awake.",
+  "text": "The drone rakes the nearest enemies with two beams of lightning, then drops a trap that roots and cracks armour.",
+  "grid": [
+    ". . core . .",
+    ". . line range .",
+    ". . trap split .",
+    ". . frost storm .",
+    ". . earth . ."
+  ],
+  "massive": false,
+  "order": 56
+}

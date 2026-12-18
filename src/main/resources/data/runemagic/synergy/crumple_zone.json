@@ -1,0 +1,11 @@
+{
+  "runes": [
+    "runemagic:power",
+    "runemagic:uplift"
+  ],
+  "name": "Crumple Zone",
+  "multiply": {
+    "impact": 0.08
+  },
+  "description": "All that force from below: 8 % more impact."
+}

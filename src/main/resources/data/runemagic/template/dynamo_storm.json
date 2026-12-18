@@ -1,0 +1,18 @@
+{
+  "name": "Dynamo Storm",
+  "wand": "runemagic:brass",
+  "role": "massive",
+  "lore": "Every gear in the wand turned into a generator.",
+  "text": "Three lightnings at once: one leaps from body to body, one draws the near ones in, one blasts everyone ahead of you away.",
+  "grid": [
+    ". . core . .",
+    ". storm chain storm .",
+    ". storm sphere range .",
+    "storm power shaft storm echo",
+    ". shaft cone shaft .",
+    ". storm shaft . .",
+    ". . storm . ."
+  ],
+  "massive": true,
+  "order": 26
+}

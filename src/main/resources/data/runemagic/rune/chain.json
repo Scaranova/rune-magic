@@ -1,0 +1,4 @@
+{
+  "name": "Chain", "family": "shape", "stress": 22,
+  "stats": { "range": { "base": 10, "exp": 0.5 }, "jumps": 3, "jump_range": { "base": 4, "exp": 0.3 }, "jump_falloff": 0.8 }
+}

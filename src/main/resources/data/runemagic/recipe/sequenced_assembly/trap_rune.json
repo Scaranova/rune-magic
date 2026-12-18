@@ -1,0 +1,62 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "runemagic:blank_rune"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "runemagic:trap_rune"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "runemagic:incomplete_rune"
+        },
+        {
+          "item": "minecraft:string"
+        }
+      ],
+      "results": [
+        {
+          "id": "runemagic:incomplete_rune"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "runemagic:incomplete_rune"
+        }
+      ],
+      "results": [
+        {
+          "id": "runemagic:incomplete_rune"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "runemagic:incomplete_rune"
+        },
+        {
+          "item": "create:sand_paper"
+        }
+      ],
+      "results": [
+        {
+          "id": "runemagic:incomplete_rune"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "runemagic:incomplete_rune"
+  }
+}

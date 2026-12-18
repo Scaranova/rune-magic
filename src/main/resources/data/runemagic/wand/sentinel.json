@@ -1,0 +1,77 @@
+{
+  "name": "Sentinel Wand",
+  "width": 5,
+  "height": 5,
+  "core": {
+    "row": 0,
+    "col": 2
+  },
+  "slots": [
+    "# # C # #",
+    ". # # # .",
+    ". # # # .",
+    ". # # # .",
+    ". # # # ."
+  ],
+  "rpm": 32,
+  "capacity": 512,
+  "mana_capacity": 5000,
+  "material": "brass",
+  "damage_cap": 205,
+  "summary": "Launches a small brass drone that fires the Shapes one after another at the nearest hostile, then reloads from the wand's honey, up to four volleys. Few slots, a big tank. The drone can be shot down.",
+  "delivery": "drone",
+  "applies_to": "core_stage",
+  "friendly_fire": false,
+  "include_caster": false,
+  "share_shield": false,
+  "delivery_stats": {
+    "seek_range": {
+      "base": 12,
+      "exp": 0.5,
+      "scales_with": "range"
+    },
+    "drone_seconds": {
+      "base": 12,
+      "exp": -0.3,
+      "scales_with": "lifetime_seconds"
+    },
+    "fire_interval_ticks": {
+      "base": 10,
+      "exp": 0
+    },
+    "volleys": {
+      "base": 4,
+      "exp": 0
+    },
+    "drone_health": {
+      "base": 10,
+      "exp": 0
+    }
+  },
+  "shapes": {
+    "runemagic:point": {
+      "text": "Bolt from the drone at the nearest hostile."
+    },
+    "runemagic:line": {
+      "multiply": {
+        "range": 0.75
+      },
+      "text": "Beam from the drone through the nearest hostile."
+    },
+    "runemagic:cone": {
+      "text": "Spray from the drone towards the nearest hostile."
+    },
+    "runemagic:sphere": {
+      "text": "The drone dives to the nearest hostile and bursts around itself."
+    },
+    "runemagic:chain": {
+      "text": "The chain starts at the nearest hostile."
+    },
+    "runemagic:trap": {
+      "multiply": {
+        "range": 0
+      },
+      "text": "The drone drops the trap straight below itself."
+    }
+  }
+}

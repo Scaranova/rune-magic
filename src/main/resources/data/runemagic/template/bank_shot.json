@@ -1,0 +1,17 @@
+{
+  "name": "Bank Shot",
+  "wand": "runemagic:andesite",
+  "role": "pvp_duel",
+  "lore": "Aim at the wall. Trust the wall.",
+  "text": "A bolt that bounces off blocks, stronger with each bounce. Shoot round the corner.",
+  "grid": [
+    ". core .",
+    ". point ricochet",
+    ". fire .",
+    ". . .",
+    ". . .",
+    ". . ."
+  ],
+  "massive": false,
+  "order": 70
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Black Sun",
+  "wand": "runemagic:colossus",
+  "role": "massive",
+  "lore": "It rises where you point.",
+  "text": "A black well swallows the battlefield to one point and implodes, and what it swallowed is hurled back out in fire.",
+  "grid": [
+    ". . . . . . .",
+    ". . . . . fire .",
+    ". . . . . power .",
+    ". . . core . uplift storm",
+    ". . gravity_well point after_delay sphere .",
+    ". . void fire . fire .",
+    ". . fire power . . .",
+    ". . . . . . ."
+  ],
+  "massive": true,
+  "order": 73
+}

@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "runemagic:item/echo_rune"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "runemagic:polished": 1
+      },
+      "model": "runemagic:item/echo_rune_polished"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Event Horizon",
+  "wand": "runemagic:brass",
+  "role": "massive",
+  "lore": "First everything falls toward you. Then you let go.",
+  "text": "Pulls in and silences everyone around you; a second later tripled lightning hurls them out, then again at full strength.",
+  "grid": [
+    ". . core . .",
+    ". . sphere . .",
+    ". . echo void .",
+    ". . void after_delay .",
+    ". echo . sphere .",
+    ". storm echo storm .",
+    ". . storm . ."
+  ],
+  "massive": true,
+  "order": 28
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Hunter-Killer",
+  "wand": "runemagic:sentinel",
+  "role": "massive",
+  "lore": "It has your scent and a full charge.",
+  "text": "The drone sends tripled lightning through a pack, then cuts it with a beam of tripled fire. Both strike twice.",
+  "grid": [
+    ". . core line fire",
+    ". storm chain fire .",
+    ". echo storm shaft .",
+    ". power shaft fire .",
+    ". . storm echo ."
+  ],
+  "massive": true,
+  "order": 54
+}

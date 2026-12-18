@@ -1,0 +1,22 @@
+{
+  "elements": [
+    "runemagic:storm",
+    "runemagic:void"
+  ],
+  "name": "Rift Arc",
+  "applies_to": "chain",
+  "stats": {
+    "damage": {
+      "base": 3,
+      "exp": -0.7
+    },
+    "chain_targets": 2,
+    "jump_range": 5,
+    "pull": {
+      "base": 1,
+      "exp": -0.5
+    }
+  },
+  "description": "Arcs through small rifts; each hostile hit is tugged towards the target.",
+  "mark_seconds": 4
+}

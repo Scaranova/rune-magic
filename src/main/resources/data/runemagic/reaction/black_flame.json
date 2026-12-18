@@ -1,0 +1,20 @@
+{
+  "elements": [
+    "runemagic:fire",
+    "runemagic:void"
+  ],
+  "name": "Black Flame",
+  "applies_to": "target",
+  "stats": {
+    "damage": {
+      "base": 3,
+      "exp": -0.7
+    },
+    "silence_seconds": {
+      "base": 0.75,
+      "exp": -0.7
+    }
+  },
+  "description": "The flame burns the target's magic: short silence.",
+  "mark_seconds": 4
+}

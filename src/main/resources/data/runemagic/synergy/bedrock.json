@@ -1,0 +1,12 @@
+{
+  "runes": [
+    "runemagic:earth",
+    "runemagic:pillar"
+  ],
+  "name": "Bedrock",
+  "multiply": {
+    "radius": 0.1,
+    "knockback": 0.25
+  },
+  "description": "The ground itself rises: a 10 % wider pillar that shoves 25 % harder."
+}

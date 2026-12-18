@@ -1,0 +1,18 @@
+{
+  "name": "Cold Snap",
+  "wand": "runemagic:andesite",
+  "role": "control",
+  "lore": "Hot, then very not.",
+  "text": "A fire bolt; where it hits, a frost sphere roots everyone near. Fire meeting Frost on the victim makes Blinding Steam.",
+  "teaches": "OnHit: what follows waits for the hit.",
+  "grid": [
+    ". core .",
+    ". point .",
+    ". fire .",
+    ". on_hit .",
+    ". sphere .",
+    ". frost ."
+  ],
+  "massive": false,
+  "order": 5
+}

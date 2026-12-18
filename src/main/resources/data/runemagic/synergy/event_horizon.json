@@ -1,0 +1,12 @@
+{
+  "runes": [
+    "runemagic:void",
+    "runemagic:trap"
+  ],
+  "name": "Event Horizon",
+  "multiply": {
+    "trigger_radius": 0.2,
+    "pull": 0.2
+  },
+  "description": "Nothing steps over it: the trap triggers 20 % wider and pulls 20 % harder."
+}

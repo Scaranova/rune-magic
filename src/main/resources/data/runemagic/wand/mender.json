@@ -1,0 +1,78 @@
+{
+  "name": "Mender Wand",
+  "width": 3,
+  "height": 7,
+  "core": {
+    "row": 0,
+    "col": 1
+  },
+  "slots": [
+    "# C #",
+    "# # #",
+    "# # #",
+    "# # #",
+    "# # #",
+    ". # .",
+    ". # ."
+  ],
+  "rpm": 32,
+  "capacity": 448,
+  "mana_capacity": 2500,
+  "material": "brass",
+  "damage_cap": 120,
+  "summary": "Help goes to allies and the caster, harm only to others, and shields are shared. Deals 60 % damage.",
+  "delivery": "attend",
+  "applies_to": "all_stages",
+  "friendly_fire": false,
+  "include_caster": true,
+  "share_shield": true,
+  "delivery_stats": {
+    "lock_radius": {
+      "base": 2,
+      "exp": 0
+    }
+  },
+  "element_multiply": {
+    "damage": 0.6,
+    "drain": 0.6,
+    "burn_seconds": 0.6
+  },
+  "shapes": {
+    "runemagic:point": {
+      "multiply": {
+        "range": 1.25
+      },
+      "text": "Mote: homes on the creature nearest the crosshair within lock_radius; with nothing there, it returns to the caster."
+    },
+    "runemagic:line": {
+      "multiply": {
+        "width": 2
+      },
+      "text": "Ribbon of light: touches everyone along it, and the caster."
+    },
+    "runemagic:cone": {
+      "multiply": {
+        "angle_degrees": 1.5
+      },
+      "text": "Breath: a wide fan, and the caster."
+    },
+    "runemagic:sphere": {
+      "multiply": {
+        "radius": 1.5
+      },
+      "text": "Aura: centred on the caster, who is included."
+    },
+    "runemagic:chain": {
+      "multiply": {
+        "jump_range": 1.5
+      },
+      "text": "Round: starts at the ally nearest the crosshair (or the caster); each jump goes to the most wounded ally in jump_range not yet reached. If it carries no heal or shield, it seeks hostiles instead."
+    },
+    "runemagic:trap": {
+      "multiply": {
+        "trigger_radius": 1.5
+      },
+      "text": "Spring: set off by any ally or hostile stepping in; acts once on everyone within radius."
+    }
+  }
+}

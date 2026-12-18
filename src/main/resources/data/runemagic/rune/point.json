@@ -1,0 +1,4 @@
+{
+  "name": "Point", "family": "shape", "stress": 10,
+  "stats": { "range": { "base": 16, "exp": 0.6 } }
+}

@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "runemagic:item/after_delay_rune"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "runemagic:polished": 1
+      },
+      "model": "runemagic:item/after_delay_rune_polished"
+    }
+  ]
+}

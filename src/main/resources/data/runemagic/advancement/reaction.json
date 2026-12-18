@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "runemagic:frost_rune"
+    },
+    "title": {
+      "translate": "advancement.runemagic.reaction"
+    },
+    "description": {
+      "translate": "advancement.runemagic.reaction.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "reaction": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "runemagic:first_element"
+}

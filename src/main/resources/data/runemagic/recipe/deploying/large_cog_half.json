@@ -1,0 +1,16 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "runemagic:blank_rune"
+    },
+    {
+      "item": "create:large_cogwheel"
+    }
+  ],
+  "results": [
+    {
+      "id": "runemagic:large_cog_half"
+    }
+  ]
+}

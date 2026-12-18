@@ -1,0 +1,5 @@
+{
+  "name": "Fire", "family": "element", "stress": 24,
+  "cw":  { "damage": { "base": 8, "exp": -0.7 }, "burn_seconds": { "base": 3, "exp": -0.7 } },
+  "ccw": { "slow": { "base": 0.25, "exp": -0.5 }, "duration_seconds": { "base": 4, "exp": -0.7 } }
+}

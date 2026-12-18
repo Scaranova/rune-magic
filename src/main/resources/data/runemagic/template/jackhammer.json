@@ -1,0 +1,19 @@
+{
+  "name": "Jackhammer",
+  "wand": "runemagic:brass",
+  "role": "control",
+  "lore": "The ground has opinions.",
+  "text": "Chills a spot, then the ground erupts under it again and again.",
+  "teaches": "A clockwise Escapement: it beats where the spell landed.",
+  "grid": [
+    ". . core . .",
+    ". . point frost .",
+    ". . escapement . .",
+    ". . pillar fire .",
+    ". . uplift . .",
+    ". . . . .",
+    ". . . . ."
+  ],
+  "massive": false,
+  "order": 78
+}

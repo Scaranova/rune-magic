@@ -1,0 +1,5 @@
+{
+  "name": "Life", "family": "element", "stress": 20,
+  "cw":  { "heal": { "base": 4, "exp": -0.7 } },
+  "ccw": { "drain": { "base": 5, "exp": -0.7 } }
+}

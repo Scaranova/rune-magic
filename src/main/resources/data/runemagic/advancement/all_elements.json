@@ -1,0 +1,89 @@
+{
+  "display": {
+    "icon": {
+      "id": "runemagic:void_rune"
+    },
+    "title": {
+      "translate": "advancement.runemagic.all_elements"
+    },
+    "description": {
+      "translate": "advancement.runemagic.all_elements.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "fire": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:fire_rune"
+            ]
+          }
+        ]
+      }
+    },
+    "frost": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:frost_rune"
+            ]
+          }
+        ]
+      }
+    },
+    "storm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:storm_rune"
+            ]
+          }
+        ]
+      }
+    },
+    "earth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:earth_rune"
+            ]
+          }
+        ]
+      }
+    },
+    "life": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:life_rune"
+            ]
+          }
+        ]
+      }
+    },
+    "void": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:void_rune"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "runemagic:first_element"
+}

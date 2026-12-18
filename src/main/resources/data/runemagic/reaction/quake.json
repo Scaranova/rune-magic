@@ -1,0 +1,20 @@
+{
+  "elements": [
+    "runemagic:earth",
+    "runemagic:earth"
+  ],
+  "name": "Quake",
+  "applies_to": "area",
+  "stats": {
+    "knock_up": {
+      "base": 0.6,
+      "exp": -0.5
+    },
+    "radius": {
+      "base": 3,
+      "exp": -0.5
+    }
+  },
+  "description": "The ground heaves: hostiles near the target are tossed up.",
+  "mark_seconds": 4
+}

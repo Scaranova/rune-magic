@@ -1,0 +1,18 @@
+{
+  "name": "Tesla Rail",
+  "wand": "runemagic:brass",
+  "role": "pvp_duel",
+  "lore": "Point. Click. Thunder.",
+  "text": "A beam of lightning 25 blocks long.",
+  "grid": [
+    ". . core . .",
+    ". . large_cog_double . .",
+    ". . line power .",
+    ". . range storm .",
+    ". . storm . .",
+    ". . . . .",
+    ". . . . ."
+  ],
+  "massive": false,
+  "order": 32
+}

@@ -1,0 +1,93 @@
+{
+  "cast_time_mult": 2,
+  "name": "Artillery Wand",
+  "width": 5,
+  "height": 8,
+  "core": {
+    "row": 0,
+    "col": 2
+  },
+  "slots": [
+    ". # C # .",
+    ". # # # .",
+    ". # # # .",
+    "# # # # #",
+    ". # # # .",
+    ". # # # .",
+    "# # # # #",
+    ". . # . ."
+  ],
+  "rpm": 64,
+  "capacity": 640,
+  "mana_capacity": 3000,
+  "material": "brass",
+  "damage_cap": 270,
+  "summary": "Lobs every Shape as a shell and resolves it where the shell lands. Very long reach, slow to charge, blind up close.",
+  "delivery": "shell",
+  "applies_to": "core_stage",
+  "friendly_fire": true,
+  "include_caster": false,
+  "share_shield": false,
+  "delivery_stats": {
+    "throw_range": {
+      "base": 40,
+      "exp": 0.6,
+      "scales_with": "range"
+    },
+    "min_range": {
+      "base": 5,
+      "exp": 0
+    }
+  },
+  "shapes": {
+    "runemagic:point": {
+      "multiply": {
+        "range": 0
+      },
+      "stats": {
+        "strike_radius": {
+          "base": 1.5,
+          "exp": 0
+        }
+      },
+      "text": "Solid shot: hits the entity it strikes, or the nearest one within strike_radius of the landing point."
+    },
+    "runemagic:line": {
+      "multiply": {
+        "width": 1.5
+      },
+      "text": "Skipping shot: from the landing point, a line runs on along the aim."
+    },
+    "runemagic:cone": {
+      "multiply": {
+        "angle_degrees": 1.5
+      },
+      "text": "Canister: opens forward from the landing point, along the aim."
+    },
+    "runemagic:sphere": {
+      "multiply": {
+        "radius": 1.25
+      },
+      "text": "Mortar shell: bursts around the landing point."
+    },
+    "runemagic:chain": {
+      "stats": {
+        "strike_radius": {
+          "base": 1.5,
+          "exp": 0
+        }
+      },
+      "multiply": {
+        "range": 0,
+        "jump_range": 1.25
+      },
+      "text": "Chain shot: the first link is the nearest entity within strike_radius of the landing point."
+    },
+    "runemagic:trap": {
+      "multiply": {
+        "range": 0
+      },
+      "text": "Mine shell: the trap is laid at the landing point instead of at its own range."
+    }
+  }
+}

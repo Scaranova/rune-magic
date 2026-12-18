@@ -1,0 +1,20 @@
+{
+  "name": "Field Mortar",
+  "wand": "runemagic:artillery",
+  "role": "pve_clear",
+  "lore": "Up is also forward.",
+  "text": "A doubled fire shell that bursts where it lands.",
+  "teaches": "The Artillery Wand lobs its Shapes. A x0.5 cog brings its fast core back to 32 RPM.",
+  "grid": [
+    ". . core . .",
+    ". . large_cog_half . .",
+    ". . sphere . .",
+    ". . shaft . .",
+    ". . fire . .",
+    ". . range . .",
+    ". . fire . .",
+    ". . . . ."
+  ],
+  "massive": false,
+  "order": 10
+}

@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "runemagic:brass_wand"
+    },
+    "title": {
+      "translate": "advancement.runemagic.brass"
+    },
+    "description": {
+      "translate": "advancement.runemagic.brass.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "wand": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:brass_wand"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "runemagic:first_wand"
+}

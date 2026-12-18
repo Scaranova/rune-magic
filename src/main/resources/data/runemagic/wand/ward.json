@@ -1,0 +1,87 @@
+{
+  "name": "Ward Wand",
+  "width": 5,
+  "height": 7,
+  "core": {
+    "row": 0,
+    "col": 2
+  },
+  "slots": [
+    "# # C # #",
+    ". # # # .",
+    ". # # # .",
+    "# # # # #",
+    ". # # # .",
+    ". # # # .",
+    ". . # . ."
+  ],
+  "rpm": 16,
+  "capacity": 512,
+  "mana_capacity": 2500,
+  "material": "brass",
+  "damage_cap": 220,
+  "summary": "Turns every Shape into a standing barrier entity that acts on each creature the first time it touches it. Slow core: strong, long effects, short reach.",
+  "delivery": "barrier",
+  "applies_to": "core_stage",
+  "friendly_fire": false,
+  "include_caster": true,
+  "share_shield": true,
+  "delivery_stats": {
+    "barrier_seconds": {
+      "base": 6,
+      "exp": -0.7,
+      "scales_with": "lifetime_seconds"
+    },
+    "barrier_health": {
+      "base": 10,
+      "exp": -0.7
+    }
+  },
+  "shapes": {
+    "runemagic:point": {
+      "stats": {
+        "plate_radius": {
+          "base": 1,
+          "exp": 0
+        }
+      },
+      "text": "Guard plate: a small disc at the aimed spot, up to range away."
+    },
+    "runemagic:line": {
+      "multiply": {
+        "range": 0.75
+      },
+      "text": "Wall: 3 blocks high, range blocks wide, set across the aim 3 blocks ahead."
+    },
+    "runemagic:cone": {
+      "multiply": {
+        "range": 0.5,
+        "angle_degrees": 2
+      },
+      "text": "Hand shield: an arc in front of the caster that follows the aim."
+    },
+    "runemagic:sphere": {
+      "multiply": {
+        "radius": 1.5
+      },
+      "text": "Dome: stands where the caster stood."
+    },
+    "runemagic:chain": {
+      "multiply": {
+        "range": 0.5
+      },
+      "text": "Ribbon: a barrier strung from the caster to up to `jumps` allies, each within jump_range of the last; with no ally near, a ring of radius 1.5 around the caster."
+    },
+    "runemagic:trap": {
+      "multiply": {
+        "lifetime_seconds": 1.5,
+        "trigger_radius": 1.5
+      },
+      "stats": {
+        "barrier_seconds": 0,
+        "barrier_health": 0
+      },
+      "text": "Threshold: a normal trap that waits longer and only hostiles set off. It has no barrier_health."
+    }
+  }
+}

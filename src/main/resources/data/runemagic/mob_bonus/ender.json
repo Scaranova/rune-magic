@@ -1,0 +1,7 @@
+{
+  "tag": "runemagic:ender",
+  "multipliers": {
+    "runemagic:earth": 1.25,
+    "runemagic:void": 0.5
+  }
+}

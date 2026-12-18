@@ -1,0 +1,17 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "create:andesite_alloy"
+    },
+    {
+      "item": "create:rose_quartz"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "runemagic:blank_rune"
+    }
+  ]
+}

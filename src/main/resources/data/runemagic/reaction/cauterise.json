@@ -1,0 +1,17 @@
+{
+  "elements": [
+    "runemagic:fire",
+    "runemagic:life"
+  ],
+  "name": "Cauterise",
+  "applies_to": "target",
+  "stats": {
+    "heal_reduction": 0.5,
+    "duration_seconds": {
+      "base": 4,
+      "exp": -0.7
+    }
+  },
+  "description": "Sealed wounds: all healing the target receives is halved.",
+  "mark_seconds": 4
+}

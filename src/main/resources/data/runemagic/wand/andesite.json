@@ -1,0 +1,22 @@
+{
+  "name": "Andesite Wand",
+  "width": 3,
+  "height": 6,
+  "core": {
+    "row": 0,
+    "col": 1
+  },
+  "slots": [
+    "# C #",
+    "# # #",
+    ". # .",
+    "# # #",
+    ". # .",
+    ". # ."
+  ],
+  "rpm": 32,
+  "capacity": 256,
+  "mana_capacity": 1000,
+  "material": "andesite",
+  "damage_cap": 90
+}

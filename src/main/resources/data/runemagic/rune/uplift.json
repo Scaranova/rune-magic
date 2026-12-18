@@ -1,0 +1,6 @@
+{
+  "name": "Uplift", "family": "modifier", "stress": 36,
+  "stats": { "support_impact": 0.25, "massive_lift": 1.25, "massive_impact": 1.0 },
+  "cw":  { "uplift": { "base": 1.2, "exp": -0.3 }, "impact": { "base": 20, "exp": -0.7 } },
+  "ccw": { "slam": { "base": 1.2, "exp": -0.3 } }
+}

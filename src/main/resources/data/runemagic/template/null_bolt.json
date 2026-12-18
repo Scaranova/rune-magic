@@ -1,0 +1,18 @@
+{
+  "name": "Null Bolt",
+  "wand": "runemagic:brass",
+  "role": "pvp_duel",
+  "lore": "Silence first. Argue later.",
+  "text": "Two dark bolts. The one who is hit cannot cast, and a blast shoves them away from you.",
+  "grid": [
+    ". . core . .",
+    ". . point . .",
+    ". . split void .",
+    ". . void on_hit .",
+    ". . . cone .",
+    ". . shaft storm .",
+    ". . earth . ."
+  ],
+  "massive": false,
+  "order": 30
+}

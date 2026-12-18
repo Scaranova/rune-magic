@@ -1,0 +1,24 @@
+{
+  "elements": [
+    "runemagic:void",
+    "runemagic:void"
+  ],
+  "name": "Singularity",
+  "applies_to": "area",
+  "stats": {
+    "pull": {
+      "base": 2,
+      "exp": -0.5
+    },
+    "silence_seconds": {
+      "base": 0.5,
+      "exp": -0.7
+    },
+    "radius": {
+      "base": 3,
+      "exp": -0.5
+    }
+  },
+  "description": "A point of nothing drags hostiles in and silences them briefly.",
+  "mark_seconds": 4
+}

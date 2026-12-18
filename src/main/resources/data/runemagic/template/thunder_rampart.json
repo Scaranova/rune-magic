@@ -1,0 +1,18 @@
+{
+  "name": "Thunder Rampart",
+  "wand": "runemagic:ward",
+  "role": "massive",
+  "lore": "They may come in. They may not enjoy it.",
+  "text": "A wall of tripled lightning and stone that throws attackers back and cracks their armour. A trap pulls in and silences whoever gets round it.",
+  "grid": [
+    ". . core trap .",
+    ". earth line echo .",
+    ". . storm void .",
+    ". . echo duration .",
+    ". . storm void .",
+    ". storm power . .",
+    ". . duration . ."
+  ],
+  "massive": true,
+  "order": 40
+}

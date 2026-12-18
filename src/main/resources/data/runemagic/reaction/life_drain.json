@@ -1,0 +1,16 @@
+{
+  "elements": [
+    "runemagic:life",
+    "runemagic:void"
+  ],
+  "name": "Life Drain",
+  "applies_to": "target",
+  "stats": {
+    "drain": {
+      "base": 5,
+      "exp": -0.7
+    }
+  },
+  "description": "Takes health from the target and gives it to the caster.",
+  "mark_seconds": 4
+}

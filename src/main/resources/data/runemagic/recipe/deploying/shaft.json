@@ -1,0 +1,16 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "runemagic:blank_rune"
+    },
+    {
+      "item": "create:shaft"
+    }
+  ],
+  "results": [
+    {
+      "id": "runemagic:shaft"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Sunfall",
+  "wand": "runemagic:colossus",
+  "role": "massive",
+  "lore": "Noon, delivered by hand.",
+  "text": "Fivefold fire in a huge ring around you, stone and lightning a second later, and the fire once more at full strength.",
+  "grid": [
+    ". . . . . . .",
+    ". earth power storm shaft earth .",
+    ". . storm . earth sphere .",
+    ". . . core . after_delay .",
+    ". . fire sphere fire power .",
+    ". . range fire echo . .",
+    ". . fire echo fire . .",
+    ". . . power . . ."
+  ],
+  "massive": true,
+  "order": 58
+}

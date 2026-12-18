@@ -1,0 +1,18 @@
+{
+  "name": "Bulwark Hymn",
+  "wand": "runemagic:mender",
+  "role": "massive",
+  "lore": "Sing it once and the stones join in.",
+  "text": "A tripled shield for every ally around you, renewed once at full strength, and a breath of healing ahead.",
+  "grid": [
+    ". core .",
+    "life cone sphere",
+    ". life earth",
+    ". . shaft",
+    "earth echo earth",
+    ". echo .",
+    ". duration ."
+  ],
+  "massive": true,
+  "order": 50
+}

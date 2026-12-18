@@ -1,0 +1,17 @@
+{
+  "name": "Rising Lance",
+  "wand": "runemagic:andesite",
+  "role": "pve_clear",
+  "lore": "The ground remembers what it was before it was floor.",
+  "text": "Aim at the ground: a ring glows for half a second, then a wide column of stone rises there, strikes everything inside it hard and throws it into the air. Players are thrown like mobs, less each time within ten seconds, and the fall can kill.",
+  "grid": [
+    ". core .",
+    ". pillar uplift",
+    ". earth .",
+    ". . .",
+    ". . .",
+    ". . ."
+  ],
+  "massive": false,
+  "order": 63
+}

@@ -1,0 +1,7 @@
+{
+  "tag": "minecraft:freeze_hurts_extra_types",
+  "multipliers": {
+    "runemagic:fire": 0,
+    "runemagic:frost": 1.25
+  }
+}

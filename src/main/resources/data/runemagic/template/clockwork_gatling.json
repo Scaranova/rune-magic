@@ -1,0 +1,18 @@
+{
+  "name": "Clockwork Gatling",
+  "wand": "runemagic:andesite",
+  "role": "pve_clear",
+  "lore": "It does not tire. You do.",
+  "text": "A burst of fire rays from your wand, one after another. Keep aiming: each ray goes where you look.",
+  "teaches": "Escapement on the core: the whole spell repeats from the wand.",
+  "grid": [
+    ". core .",
+    ". escapement .",
+    ". line .",
+    "duration power .",
+    ". fire .",
+    ". . ."
+  ],
+  "massive": false,
+  "order": 77
+}

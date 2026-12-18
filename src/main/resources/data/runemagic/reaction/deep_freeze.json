@@ -1,0 +1,20 @@
+{
+  "elements": [
+    "runemagic:frost",
+    "runemagic:void"
+  ],
+  "name": "Deep Freeze",
+  "applies_to": "target",
+  "stats": {
+    "root_seconds": {
+      "base": 1,
+      "exp": -0.7
+    },
+    "silence_seconds": {
+      "base": 0.75,
+      "exp": -0.7
+    }
+  },
+  "description": "Absolute cold: the target can neither move nor cast.",
+  "mark_seconds": 4
+}

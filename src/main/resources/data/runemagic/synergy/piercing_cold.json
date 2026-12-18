@@ -1,0 +1,13 @@
+{
+  "runes": [
+    "runemagic:frost",
+    "runemagic:line"
+  ],
+  "name": "Piercing Cold",
+  "multiply": {
+    "range": 0.1,
+    "root_seconds": 0.15,
+    "slow": 0.1
+  },
+  "description": "An icicle flies straight: 10 % further, and it holds and slows better."
+}

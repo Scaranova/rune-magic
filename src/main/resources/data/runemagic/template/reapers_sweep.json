@@ -1,0 +1,18 @@
+{
+  "name": "Reaper's Sweep",
+  "wand": "runemagic:blade",
+  "role": "pve_clear",
+  "lore": "Dinner, and it is flambéed.",
+  "text": "Your next swing cuts a wide arc of doubled fire and feeds you from everyone it touches.",
+  "grid": [
+    ". core .",
+    ". cone fire",
+    ". fire .",
+    ". life .",
+    ". . .",
+    ". . .",
+    ". . ."
+  ],
+  "massive": false,
+  "order": 48
+}

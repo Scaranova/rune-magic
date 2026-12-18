@@ -1,0 +1,19 @@
+{
+  "name": "Cinder and Ice",
+  "wand": "runemagic:brass",
+  "role": "pve_clear",
+  "lore": "Two seasons in one sentence.",
+  "text": "A cone of doubled fire; on hit, a frost sphere roots everyone around the first victim.",
+  "teaches": "Stacking: the shaft lets both Fires turn the same way and add up.",
+  "grid": [
+    ". . core . .",
+    ". . cone . .",
+    ". . fire . .",
+    ". . shaft fire .",
+    ". . . on_hit .",
+    ". . frost sphere .",
+    ". . . . ."
+  ],
+  "massive": false,
+  "order": 6
+}

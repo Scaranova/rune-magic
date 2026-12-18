@@ -1,0 +1,11 @@
+{
+  "runes": [
+    "runemagic:fire",
+    "runemagic:cone"
+  ],
+  "name": "Bellows",
+  "multiply": {
+    "burn_seconds": 0.35
+  },
+  "description": "The cone fans the flames: burns last 35 % longer."
+}

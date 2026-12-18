@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "runemagic:on_hit_rune"
+    },
+    "title": {
+      "translate": "advancement.runemagic.clutch"
+    },
+    "description": {
+      "translate": "advancement.runemagic.clutch.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:on_hit_rune",
+              "runemagic:after_delay_rune",
+              "runemagic:on_expiry_rune",
+              "runemagic:on_redstone_rune",
+              "runemagic:escapement_rune"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "runemagic:first_element"
+}

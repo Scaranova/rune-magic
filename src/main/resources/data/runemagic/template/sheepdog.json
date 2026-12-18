@@ -1,0 +1,16 @@
+{
+  "name": "Sheepdog",
+  "wand": "runemagic:sentinel",
+  "role": "control",
+  "lore": "Round them up.",
+  "text": "The drone dives to the nearest enemies, drags them into a knot, then chills them all.",
+  "grid": [
+    ". . core cone range",
+    ". . sphere frost .",
+    ". void shaft . .",
+    ". . storm . .",
+    ". . . . ."
+  ],
+  "massive": false,
+  "order": 57
+}

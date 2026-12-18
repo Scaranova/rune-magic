@@ -1,0 +1,18 @@
+{
+  "name": "Headsman",
+  "wand": "runemagic:blade",
+  "role": "massive",
+  "lore": "One swing. The rest is paperwork.",
+  "text": "Your next blow carries tripled fire, lightning and void, steps you through the victim's guard and strikes again a moment later.",
+  "grid": [
+    ". core .",
+    "fire point storm",
+    ". fire echo",
+    ". power void",
+    ". fire .",
+    ". . .",
+    ". . ."
+  ],
+  "massive": true,
+  "order": 44
+}

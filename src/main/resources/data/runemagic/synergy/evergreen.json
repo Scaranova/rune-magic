@@ -1,0 +1,12 @@
+{
+  "runes": [
+    "runemagic:life",
+    "runemagic:duration"
+  ],
+  "name": "Evergreen",
+  "multiply": {
+    "heal": 0.1,
+    "drain": 0.1
+  },
+  "description": "Slow growth, deep roots: 10 % more healing or draining."
+}

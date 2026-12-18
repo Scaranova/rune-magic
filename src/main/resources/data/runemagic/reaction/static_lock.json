@@ -1,0 +1,16 @@
+{
+  "elements": [
+    "runemagic:storm",
+    "runemagic:storm"
+  ],
+  "name": "Static Lock",
+  "applies_to": "target",
+  "stats": {
+    "root_seconds": {
+      "base": 0.75,
+      "exp": -0.7
+    }
+  },
+  "description": "Opposed charges hold the target in place.",
+  "mark_seconds": 4
+}

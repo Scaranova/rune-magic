@@ -1,0 +1,5 @@
+{
+  "name": "Void", "family": "element", "stress": 28,
+  "cw":  { "damage": { "base": 5, "exp": -0.7 }, "blink": { "base": 5, "exp": 0.3 } },
+  "ccw": { "pull": { "base": 2, "exp": -0.5 }, "silence_seconds": { "base": 1.5, "exp": -0.7 } }
+}

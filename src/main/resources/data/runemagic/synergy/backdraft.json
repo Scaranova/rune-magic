@@ -1,0 +1,11 @@
+{
+  "runes": [
+    "runemagic:fire",
+    "runemagic:echo"
+  ],
+  "name": "Backdraft",
+  "multiply": {
+    "burn_seconds": 0.35
+  },
+  "description": "The second wave finds hot air: burns last 35 % longer."
+}

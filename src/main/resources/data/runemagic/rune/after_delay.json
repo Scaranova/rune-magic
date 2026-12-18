@@ -1,0 +1,4 @@
+{
+  "name": "AfterDelay", "family": "trigger", "stress": 8, "trigger": "after_delay",
+  "stats": { "delay_ticks": 20 }
+}

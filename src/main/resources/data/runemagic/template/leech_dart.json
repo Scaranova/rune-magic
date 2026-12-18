@@ -1,0 +1,17 @@
+{
+  "name": "Leech Dart",
+  "wand": "runemagic:andesite",
+  "role": "pvp_duel",
+  "lore": "A small loan, never repaid.",
+  "text": "A bolt that takes health from the one it hits and gives it to you.",
+  "grid": [
+    ". core .",
+    ". point .",
+    ". power .",
+    ". life .",
+    ". shaft .",
+    ". life ."
+  ],
+  "massive": false,
+  "order": 23
+}

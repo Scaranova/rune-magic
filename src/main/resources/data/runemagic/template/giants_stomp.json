@@ -1,0 +1,19 @@
+{
+  "name": "Giant's Stomp",
+  "wand": "runemagic:colossus",
+  "role": "pve_clear",
+  "lore": "The floor is yours.",
+  "text": "Stone and lightning throw everyone around you far away and crack their armour.",
+  "grid": [
+    ". . . . . . .",
+    ". . . . . . .",
+    ". . . . . . .",
+    ". . . core . . .",
+    ". . earth sphere storm . .",
+    ". . . earth range . .",
+    ". . . . . . .",
+    ". . . . . . ."
+  ],
+  "massive": false,
+  "order": 61
+}

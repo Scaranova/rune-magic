@@ -1,0 +1,18 @@
+{
+  "name": "Riot Shield",
+  "wand": "runemagic:ward",
+  "role": "pvp_duel",
+  "lore": "Politely: no.",
+  "text": "A shield that follows your aim: it absorbs blows for you and your allies and knocks back the first touch of each attacker.",
+  "grid": [
+    ". . core . .",
+    ". . cone storm .",
+    ". . duration earth .",
+    ". . earth . .",
+    ". . . . .",
+    ". . . . .",
+    ". . . . ."
+  ],
+  "massive": false,
+  "order": 43
+}

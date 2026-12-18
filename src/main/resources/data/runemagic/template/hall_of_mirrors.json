@@ -1,0 +1,18 @@
+{
+  "name": "Hall of Mirrors",
+  "wand": "runemagic:brass",
+  "role": "pve_clear",
+  "lore": "Every wall is a second wand.",
+  "text": "A lightning beam that zigzags through a room and goes through everyone on its way.",
+  "grid": [
+    ". . core . .",
+    ". . line ricochet .",
+    ". . storm ricochet .",
+    ". . power . .",
+    ". . . . .",
+    ". . . . .",
+    ". . . . ."
+  ],
+  "massive": false,
+  "order": 71
+}

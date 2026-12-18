@@ -1,0 +1,14 @@
+{
+  "runes": [
+    "runemagic:storm",
+    "runemagic:split"
+  ],
+  "name": "Forked Lightning",
+  "multiply": {
+    "damage": 0.08
+  },
+  "add": {
+    "chain_targets": 1
+  },
+  "description": "Every fork forks again: 8 % more damage and one more jump."
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Cathedral",
+  "wand": "runemagic:ward",
+  "role": "massive",
+  "lore": "Walls of light, a roof of stone, and a very rude doorman.",
+  "text": "A great dome heals and shields your allies twice, while a storm shield in front of you throws attackers back.",
+  "grid": [
+    ". . core sphere life",
+    ". storm cone duration .",
+    ". . power shaft .",
+    ". storm echo life earth",
+    ". . . echo .",
+    ". . earth shaft .",
+    ". . life . ."
+  ],
+  "massive": true,
+  "order": 39
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Implosion",
+  "wand": "runemagic:brass",
+  "role": "control",
+  "lore": "In. And out.",
+  "text": "Pulls everyone around you in and silences them; a second later a storm burst hurls them away.",
+  "teaches": "AfterDelay, and one spell that uses both polarities.",
+  "grid": [
+    ". . core . .",
+    ". . sphere . .",
+    ". . shaft . .",
+    ". . void . .",
+    ". . after_delay . .",
+    ". . sphere power .",
+    ". . storm . ."
+  ],
+  "massive": false,
+  "order": 7
+}

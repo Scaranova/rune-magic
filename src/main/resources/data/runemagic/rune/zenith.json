@@ -1,0 +1,5 @@
+{
+  "name": "Zenith", "family": "modifier", "stress": 30,
+  "stats": { "zenith_delay_ticks": 8 },
+  "add": { "zenith_height": 12 }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Cold Threshold",
+  "wand": "runemagic:andesite",
+  "role": "control",
+  "lore": "Mind the step.",
+  "text": "A trap that roots the first intruder and anyone beside them.",
+  "grid": [
+    ". core .",
+    ". trap .",
+    ". duration .",
+    ". frost .",
+    ". . .",
+    ". . ."
+  ],
+  "massive": false,
+  "order": 25
+}

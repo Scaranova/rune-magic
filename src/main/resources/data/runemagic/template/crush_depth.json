@@ -1,0 +1,17 @@
+{
+  "name": "Crush Depth",
+  "wand": "runemagic:andesite",
+  "role": "control",
+  "lore": "Pressure is only patience, applied inward.",
+  "text": "A short, violent well that pulls enemies together and implodes on them.",
+  "grid": [
+    ". core .",
+    ". point gravity_well",
+    ". frost .",
+    ". . .",
+    ". . .",
+    ". . ."
+  ],
+  "massive": false,
+  "order": 69
+}

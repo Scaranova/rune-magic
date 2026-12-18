@@ -1,0 +1,17 @@
+{
+  "elements": [
+    "runemagic:life",
+    "runemagic:life"
+  ],
+  "name": "Transfusion",
+  "applies_to": "allies",
+  "stats": {
+    "heal": {
+      "base": 3,
+      "exp": -0.7
+    },
+    "range": 6
+  },
+  "description": "Heals the most wounded ally (or the caster) within range of the target.",
+  "mark_seconds": 4
+}

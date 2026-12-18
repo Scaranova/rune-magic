@@ -1,0 +1,4 @@
+{
+  "name": "Cone", "family": "shape", "stress": 16,
+  "stats": { "range": { "base": 6, "exp": 0.5 }, "angle_degrees": { "base": 45, "exp": -0.3 } }
+}

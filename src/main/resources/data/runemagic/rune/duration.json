@@ -1,0 +1,4 @@
+{
+  "name": "Duration", "family": "modifier", "stress": 16,
+  "multiply": { "duration_seconds": 0.4, "burn_seconds": 0.2, "root_seconds": 0.25, "silence_seconds": 0.25, "lifetime_seconds": 0.5, "delay_ticks": 0.4, "well_seconds": 0.4, "beats": 0.3 }
+}

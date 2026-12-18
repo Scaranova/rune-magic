@@ -1,0 +1,113 @@
+{
+  "display": {
+    "icon": {
+      "id": "runemagic:sentinel_wand"
+    },
+    "title": {
+      "translate": "advancement.runemagic.all_wands"
+    },
+    "description": {
+      "translate": "advancement.runemagic.all_wands.desc"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "andesite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:andesite_wand"
+            ]
+          }
+        ]
+      }
+    },
+    "brass": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:brass_wand"
+            ]
+          }
+        ]
+      }
+    },
+    "artillery": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:artillery_wand"
+            ]
+          }
+        ]
+      }
+    },
+    "ward": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:ward_wand"
+            ]
+          }
+        ]
+      }
+    },
+    "blade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:blade_wand"
+            ]
+          }
+        ]
+      }
+    },
+    "mender": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:mender_wand"
+            ]
+          }
+        ]
+      }
+    },
+    "sentinel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:sentinel_wand"
+            ]
+          }
+        ]
+      }
+    },
+    "colossus": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "runemagic:colossus_wand"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "runemagic:brass"
+}

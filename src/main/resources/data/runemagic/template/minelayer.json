@@ -1,0 +1,19 @@
+{
+  "name": "Minelayer",
+  "wand": "runemagic:artillery",
+  "role": "utility",
+  "lore": "Plant now. Harvest later.",
+  "text": "Lobs three mines side by side onto distant ground.",
+  "grid": [
+    ". . core . .",
+    ". . large_cog_half . .",
+    ". . trap . .",
+    ". . split . .",
+    ". . fire . .",
+    ". . split . .",
+    ". . earth . .",
+    ". . . . ."
+  ],
+  "massive": false,
+  "order": 38
+}

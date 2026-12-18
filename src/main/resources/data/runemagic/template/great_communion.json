@@ -1,0 +1,18 @@
+{
+  "name": "Great Communion",
+  "wand": "runemagic:mender",
+  "role": "massive",
+  "lore": "Nobody is hurt. Nobody was ever hurt.",
+  "text": "A wide aura of fourfold healing, twice; a second heal runs from ally to ally and leaves a shield on each.",
+  "grid": [
+    ". core chain",
+    "life sphere life",
+    "echo life earth",
+    "life range life",
+    ". life power",
+    ". power .",
+    ". . ."
+  ],
+  "massive": true,
+  "order": 49
+}

@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "S": {
+      "item": "create:sturdy_sheet"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "L": {
+      "item": "create:large_cogwheel"
+    },
+    "G": {
+      "item": "create:golden_sheet"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    }
+  },
+  "pattern": [
+    "EDS",
+    "PLP",
+    "GCG"
+  ],
+  "result": {
+    "id": "runemagic:colossus_wand",
+    "count": 1
+  }
+}

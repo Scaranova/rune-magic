@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " M ",
+    "CBC",
+    "CSC"
+  ],
+  "key": {
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "C": {
+      "item": "runemagic:spell_card"
+    },
+    "B": {
+      "item": "minecraft:book"
+    },
+    "S": {
+      "item": "create:brass_sheet"
+    }
+  },
+  "result": {
+    "id": "runemagic:grimoire",
+    "count": 1
+  }
+}

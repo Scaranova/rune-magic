@@ -1,0 +1,5 @@
+{
+  "name": "Gravity Well", "family": "modifier", "stress": 40,
+  "cw":  { "well_radius": { "base": 4.5, "exp": -0.2 }, "well_pull": { "base": 0.6, "exp": 0.2 }, "well_seconds": { "base": 1.0, "exp": -0.4 }, "crush": { "base": 12, "exp": -0.7 } },
+  "ccw": { "well_radius": { "base": 5, "exp": -0.2 }, "well_pull": { "base": 0.4, "exp": 0.2 }, "well_seconds": { "base": 2.2, "exp": -0.4 } }
+}
