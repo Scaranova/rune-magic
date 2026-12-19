@@ -10,8 +10,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SetPiecesTest {
+
+    @Test
+    void sevenIceArchesHaveTwoFeetAndStayBelowEightHundredQuads() {
+        float[] ribs = Sculpts.ribs();
+        int stride = 10;
+        assertTrue(7 * ribs.length / (4 * stride) < 800);
+        boolean left = false, right = false, hooked = false;
+        for (int i = 0; i < ribs.length; i += stride) {
+            for (int j = 0; j < stride; j++) assertTrue(Float.isFinite(ribs[i + j]));
+            left |= ribs[i] < -0.9f && ribs[i + 1] <= 0;
+            right |= ribs[i] > 0.9f && ribs[i + 1] <= 0;
+            hooked |= ribs[i + 1] > 1.2f && ribs[i + 2] < -0.3f;
+        }
+        assertTrue(left && right && hooked);
+    }
 
     @Test
     void everyMassiveTemplateHasItsSetPieceAndCameraStyles() throws IOException {

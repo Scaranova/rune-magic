@@ -1,6 +1,9 @@
 package com.runemagic.client.vfx.setpiece;
 
+import com.runemagic.client.vfx.FxMath;
 import com.runemagic.client.vfx.VfxMesh;
+import com.runemagic.client.vfx.VfxRenderer;
+import com.runemagic.client.vfx.VfxSculpt;
 import com.runemagic.client.vfx.VfxTextures;
 import net.minecraft.world.phys.Vec3;
 
@@ -92,9 +95,12 @@ final class ColdPieces {
                     Sky.fall(s, s.feet.add(s.aim.scale(10)), VfxTextures.FLAKE, false, 0.12, 100, 4, 18, 0xC0F0FF, 0x70A0C0);
                     for (int i = -3; i <= 3; i++) {
                         Vec3 end = s.feet.add(s.aim.scale(16)).add(s.side.scale(i * 2.2)).add(0, 1, 0);
-                        s.ribbon(Show.arch(end, s.feet.add(0, 0.6, 0), 1.2), 0.9, 40, 0x2A5080, 0x041018).additive = false;
+                        var current = s.ribbon(Show.arch(end, s.feet.add(0, 0.6, 0), 1.2), 0.8, 40, 0x2A5080, 0x041018);
+                        current.additive = false;
+                        current.taper(0.3f, 1);
+                        current.growTicks = 5 + Math.abs(i);
                     }
-                    s.fountain(s.feet.add(s.aim.scale(7)), 20, 8, 6, VfxTextures.STEAM_PUFF, false, 2.4, 40, 0.02, 0xF0FAFF, 0x90C0D0);
+                    s.fountain(s.feet.add(s.aim.scale(7)), 14, 8, 4, VfxTextures.STEAM_PUFF, false, 1.6, 40, 0.02, 0xD8F6FF, 0x90C0D0);
                 })
                 .impact((s, at) -> {
                     for (int i = 1; i <= 7; i++) {
@@ -156,7 +162,9 @@ final class ColdPieces {
                     Sky.circle(s, s.feet, 12, 26, 90);
                     for (int i = 0; i < 3; i++) {
                         VfxMesh coil = s.mesh(VfxMesh.Shape.TORUS, s.feet.add(0, 0.5 + i * 1.1, 0), 3.4 - i * 0.6, 0,
-                                VfxTextures.PLASMA_BALL, 0xC8C0FF, 70);
+                                VfxTextures.PLASMA_BALL, 0x9CC0FF, 70);
+                        coil.additive = false;
+                        coil.alpha = 0.72f;
                         coil.spin = (i % 2 == 0 ? 9 : -12) + i * 3;
                         coil.growTicks = 8 + i * 3;
                     }
@@ -177,7 +185,7 @@ final class ColdPieces {
                             }
                         });
                     }
-                    s.flash(head, 6, 0xFFFFFF, 0.9, 8);
+                    s.flash(head, 5, s.tone.rgb(), 0.52, 5);
                     s.stain(s.on(at), 6, VfxTextures.LICHTENBERG, 0xB8B4FF, 6);
                 })
                 .echo((s, at) -> {
@@ -315,9 +323,30 @@ final class ColdPieces {
     }
 
     private static void rib(Show s, Vec3 mid, double w, int rgb) {
-        for (int way = -1; way <= 1; way += 2) {
-            Vec3 foot = s.on(mid.add(s.side.scale(way * w)));
-            s.spike(foot, s.side.scale(way * w * 0.5).add(0, 1.5, 0), mid.add(0, 3.5 + w * 0.5, 0), 0.8, 70, rgb, 0x5AA0D0);
+        Vec3 a = s.on(mid.subtract(s.side.scale(w)));
+        Vec3 b = s.on(mid.add(s.side.scale(w)));
+        if (s.ctx.beauty < 0.75 || Math.abs(a.y - b.y) > 0.4 || !VfxRenderer.hasSculptRoom()) {
+            // Trace each bank independently where one solid pair would leave a floating root.
+            for (Vec3 foot : List.of(a, b)) {
+                Vec3 end = mid.add(0, 1.27 * w, 0).subtract(s.aim.scale(0.34 * w));
+                var arc = s.ribbon(Show.arch(foot, end, w * 0.4), w * 0.18, 70, 0x4C86C6, rgb);
+                arc.additive = false;
+                arc.taper(1, 0.06f);
+            }
+            return;
+        }
+        Vec3 root = a.lerp(b, 0.5);
+        // The break through the surface takes four ticks. The tips then stay still in the mist.
+        VfxSculpt pair = s.sculpt(Sculpts.ribs(), 70, age -> {
+            double buried = 1 - FxMath.burst(Math.min(1, age / 4));
+            return new VfxSculpt.Pose(root.add(0, -1.3 * w * buried, 0), UP, s.aim, w);
+        });
+        if (pair != null) {
+            pair.growTicks = 2;
+            pair.underRgb = 0x2A5080;
+            pair.hotRgb = 0x8FD3F4;
+            pair.rimRgb = 0xD8F6FF;
+            pair.rim = 0.38f;
         }
     }
 

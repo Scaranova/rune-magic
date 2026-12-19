@@ -60,7 +60,7 @@ public final class FxClient {
         return ClientConfig.TRANSLUCENT_ONLY.get() || shaderPackActive();
     }
 
-    static boolean flashesOn() {
+    public static boolean flashesOn() {
         return ClientConfig.FLASHES.get();
     }
 
@@ -439,7 +439,10 @@ public final class FxClient {
                 hitRadius = (float) radius;
             }
             case "line" -> {
-                style.line(spell, start, fx.end(), (float) Math.max(0.15, Math.min(3, e.stat("width", 1))));
+                float width = (float) Math.max(0.15, Math.min(3, e.stat("width", 1)));
+                // Reserve the floor cut before optional coils can exhaust the ribbon pool.
+                if (width >= 1.5f && primary.element() != null) SignatureFx.furrow(ctx, layers, start, fx.end(), width);
+                style.line(spell, start, fx.end(), width);
                 ShapeFx.line(ctx, layers, start, fx.end(), e.stat("width", 1), e.rpm());
                 hitDelay = 1;
             }

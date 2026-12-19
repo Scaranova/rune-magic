@@ -171,7 +171,7 @@ public final class Show {
     public void stain(Vec3 at, double half, VfxSprite sprite, int rgb, int seconds) {
         VfxDecal d = VfxDecal.terrain(at, (float) half, sprite, rgb, 90);
         d.edgeFade = true;
-        d.alpha = 0.85f;
+        d.alpha = sprite == VfxTextures.SCORCH ? 0.42f : 0.85f;
         decal(d, 4, seconds * 20, 30);
     }
 
@@ -223,8 +223,14 @@ public final class Show {
             pts.add(s == 0 || s == 8 ? q : q.add((rnd.nextDouble() - 0.5) * 2 * wild, (rnd.nextDouble() - 0.5) * wild,
                     (rnd.nextDouble() - 0.5) * 2 * wild));
         }
-        ribbon(pts, width, 8, rgb).flicker = true;
-        ribbon(pts, width * 0.3, 7, 0xFFFFFF);
+        // The narrow channel strikes first. Leave colour in the sheath where several bolts meet.
+        VfxRibbon sheath = ribbon(pts, width, 8, rgb);
+        sheath.flicker = true;
+        sheath.alpha = 0.44f;
+        sheath.taper(1, 0.58f);
+        VfxRibbon core = ribbon(pts, width * 0.26, 6, 0xFFFFFF, rgb);
+        core.growTicks = 1;
+        core.taper(1, 0.6f);
     }
 
     /** A tapering spike (stone, ice, rib) from {@code base} to {@code tip}. */

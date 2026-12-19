@@ -364,7 +364,9 @@ public final class StyleRunner {
             case LOW_UP -> {
                 double d = (Math.max(8, 1.6 * r + 2) - 2 * e) * far;
                 pos = add(add(c, around(dir, side, from + Math.toRadians(40)), d), up, 0.4);
-                look = add(c, up, (1.5 + 0.7 * r) * tall + 2 * e);
+                // Keep the foot of the spell above the letterbox when pushing in under a tall sky effect.
+                double rise = (1.5 + 0.7 * r) * tall + 2 * e;
+                look = add(c, up, Math.min(rise, 0.4 + d * 0.38));
                 fov = 1.1;
             }
             case TOP_DOWN -> {

@@ -26,6 +26,16 @@ public final class FxMath {
     private FxMath() {
     }
 
+    /**
+     * Several lights can meet at the wand. Keep their cores visible but let the scene show through
+     * when a soft flash alone would cover the view. Use the actual camera, including a moving shot.
+     */
+    static float flashGain(float distanceSquared, float halfSize) {
+        if (halfSize <= 0 || distanceSquared >= 2.25f * halfSize * halfSize) return 1;
+        double t = distanceSquared / (2.25 * halfSize * halfSize);
+        return (float) (0.08 + 0.92 * smooth(t));
+    }
+
     // ---- curves (section 9), t in 0..1 ----
 
     /** Ease-out-back with overshoot 1.2: glyph pop-in, trap snap. */
@@ -159,6 +169,20 @@ public final class FxMath {
     public static double arcJitter(double rpm) {
         double t = clamp01((Math.log(Math.max(1, rpm)) / Math.log(2) - 4) / 3);
         return 0.15 - 0.07 * t;
+    }
+
+    /** Two orbiting wires leave eight segments free even on a small cast. */
+    static int windingSteps(double length) {
+        return Math.clamp((int) Math.ceil(length * 1.5), 6, 20);
+    }
+
+    /** Steps of each of the two wires when the cast has {@code room} ribbon segments left: every leg of a ricochet leaves some for the next. 0 = no room. */
+    static int windingSteps(double length, int room) {
+        return room < 6 ? 0 : Math.min(windingSteps(length), Math.max(3, room / 6));
+    }
+
+    static double windingRadius(double length, double t) {
+        return t <= 0 || t >= 1 ? 0 : 0.38 * Math.min(1, length * 0.3) * Math.sin(Math.PI * t);
     }
 
     // ---- cone ----

@@ -127,7 +127,15 @@ final class SpiritPieces {
                 })
                 .impact((s, at) -> {
                     Vec3 g = s.on(s.feet), crown = g.add(0, 11, 0);
-                    for (int i = 0; i < 3; i++) s.ribbon(Show.spiral(g, 1.2, 0.5, 0, 11, 1.2, i * 2.09), 0.7, 90, 0xF0FFE0, 0x7CFF8A).growTicks = 12;
+                    // Two leafy strands give the bright sap a silhouette even inside the healing dome.
+                    for (int i = 0; i < 3; i++) {
+                        boolean sap = i == 0;
+                        var strand = s.ribbon(Show.spiral(g, 1.2, 0.5, 0, 11, 1.2, i * 2.09),
+                                sap ? 0.4 : 0.66, 90, sap ? 0xF0FFE0 : 0x9BE36A, sap ? 0x7CFF8A : 0x3FA34D);
+                        strand.additive = sap;
+                        strand.growTicks = 12;
+                        strand.taper(1, 0.58f);
+                    }
                     for (Vec3 v : s.hits()) {
                         s.later(8, () -> {
                             s.ribbon(Show.arch(crown, v, 3), 0.3, 60, 0xF0FFE0, 0x7CFF8A).growTicks = 12;

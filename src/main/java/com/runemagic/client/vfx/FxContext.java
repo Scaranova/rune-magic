@@ -153,6 +153,7 @@ public final class FxContext {
         if (size >= 5 && !com.runemagic.client.ClientConfig.FLASHES.get()) return;
         if (size >= 8 && com.runemagic.client.ClientConfig.REDUCE_FLASHING.get()) alpha *= 0.5f;
         VfxParticle p = particle(at, VfxTextures.SOFT_DOT, new int[]{rgb}, true, size, life);
+        p.flash = true;
         p.alpha = alpha;
         p.alphaCurve = VfxParticle.AlphaCurve.FADE;
         add(p, true);
@@ -169,7 +170,44 @@ public final class FxContext {
     /** Adds a decal if the cast's quad pool allows; a tell always. */
     public boolean add(VfxDecal d, boolean tell) {
         d.tell = tell;
-        if (!tell && (beauty <= 0 || !pools.takeDecal(d.quads()))) return false;
+        if (!tell) {
+            if (beauty <= 0) return false;
+            if (d.sprite == VfxTextures.CRACK_WEB) {
+                int limit = pools.chipStrips(Math.min(d.traceLimit, scale == 0 ? 9 : 18));
+                if (limit == 0) return false;
+                d.trace = new GroundTrace(GroundTrace.Kind.CHIP, limit, surface(d.centre.y));
+                d.trace.fracture(seed, new GroundTrace.Point(d.centre.x, d.centre.z), d.halfSize);
+                // Small cracks cool into the surface, even where several impacts overlap.
+                d.rgb = d.additive ? SculptGeom.mix(0x281914, d.rgb, 0.7) : 0x392920;
+                d.additive = false;
+            }
+            if (d.quads() == 0 || !pools.takeDecal(d.quads())) return false;
+        }
+        VfxRenderer.add(d);
+        return true;
+    }
+
+    static TileMath.Height surface(double y) {
+        return (x, z) -> {
+            Vec3 g = ground(new Vec3(x, y + 0.9, z), 4);
+            return g == null ? Double.NaN : g.y;
+        };
+    }
+
+    /** The old ground ribbons pay for both the cut and its inlay, now batched in a single decal. */
+    boolean trace(GroundTrace trace, Vec3 at, float radius, int rgb, int accent, int grow, int life, int fade) {
+        if (beauty <= 0 || trace.strips.isEmpty()) return false;
+        VfxDecal d = VfxDecal.flat(at, radius, VfxTextures.WHITE, rgb);
+        d.trace = trace;
+        d.traceAccent = accent;
+        d.spectacle = trace.kind == GroundTrace.Kind.FRACTURE;
+        d.popTicks = grow;
+        d.holdTicks = life - grow - fade;
+        d.fadeTicks = fade;
+        if (trace.kind == GroundTrace.Kind.FURROW) {
+            if (!pools.takeFurrow(d.quads())) return false;
+        }
+        // a FRACTURE is drawn once per massive cast and bounded by its own limit: the set piece cannot starve it
         VfxRenderer.add(d);
         return true;
     }
@@ -242,12 +280,12 @@ public final class FxContext {
         double jitter = FxMath.arcJitter(rpm);
         long sub = geo.nextLong();
         VfxRibbon core = new VfxRibbon(FxGeom.arc(a, b, segs, jitter, new Random(sub)), 0.06f * thickness, life);
-        core.ramp = new int[]{0xFFFFFF};
+        core.ramp = new int[]{0xFFFFFF, glowRamp[Math.min(1, glowRamp.length - 1)]};
         core.flicker = true;
         core.fadeTicks = 2;
         VfxRibbon glow = new VfxRibbon(core.points, 0.2f * thickness, life);
         glow.ramp = new int[]{glowRamp[Math.min(2, glowRamp.length - 1)]};
-        glow.alpha = 0.4f;
+        glow.alpha = 0.32f;
         glow.fadeTicks = 2;
         core.onTick = r -> {
             if (r.age == 2) {
@@ -257,17 +295,25 @@ public final class FxContext {
         };
         VfxRenderer.add(glow);
         VfxRenderer.add(core);
-        // one or two forks at about 30 % of the length
+        // Attach each fork to a vertex, not a position saved before the second strike.
         int forks = 1 + geo.nextInt(2);
-        for (int i = 0; i < forks && a.distanceTo(b) > 1.5; i++) {
-            Vec3 from = core.points.get(Math.max(1, core.points.size() / 3));
+        double length = a.distanceTo(b);
+        for (int i = 0; i < forks && length > 1.5; i++) {
+            int joint = i == 0 ? segs / 3 : 2 * segs / 3;
             Vec3 dir = b.subtract(a).normalize();
             Vec3 side = new Vec3(geo.nextDouble() - 0.5, geo.nextDouble() - 0.5, geo.nextDouble() - 0.5).normalize();
-            Vec3 to = from.add(dir.add(side).normalize().scale(a.distanceTo(b) * 0.3));
-            VfxRibbon fork = new VfxRibbon(FxGeom.arc(from, to, 4, jitter, new Random(sub + 7 + i)), 0.035f * thickness, Math.max(2, life - 1));
-            fork.ramp = new int[]{glowRamp[Math.min(1, glowRamp.length - 1)]};
+            Vec3 reach = dir.add(side).normalize().scale(length * (i == 0 ? 0.28 : 0.16));
+            long forkSeed = sub + 7 + i;
+            VfxRibbon fork = new VfxRibbon(FxGeom.fork(core.points, joint, reach, jitter, forkSeed),
+                    0.045f * thickness, Math.max(2, life - 1));
+            fork.ramp = new int[]{glowRamp[Math.min(1, glowRamp.length - 1)], glow.ramp[0]};
+            fork.taper(1, 0.08f);
             fork.alpha = 0.8f;
+            fork.headAlpha = 0.45f;
             fork.fadeTicks = 2;
+            fork.onTick = r -> {
+                if (r.age == 2) r.points = FxGeom.fork(core.points, joint, reach, jitter, forkSeed + 1);
+            };
             VfxRenderer.add(fork);
         }
     }

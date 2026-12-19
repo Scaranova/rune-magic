@@ -43,6 +43,8 @@ final class FireStyle extends ElementStyle {
     @Override
     public void line(Spell s, Vec3 from, Vec3 to, float width) {
         helix(s, from, to, width * 0.55, 2, VfxTextures.HEAT_RIBBON, FLAME, 12);
+        // The wide beam already carries a continuous charred cut along its actual path.
+        if (width >= 1.5f) return;
         Vec3 d = to.subtract(from);
         int marks = (int) Math.min(8, d.length() / 2);
         for (int i = 1; i <= marks; i++) {
@@ -97,10 +99,24 @@ final class FireStyle extends ElementStyle {
     /** A geyser with a rolling cap. */
     @Override
     public boolean pillar(Spell s, Vec3 floor, float radius, float height) {
+        // far off or turned down, the tongues round to none: one sheet of flame still shows where it burns
+        int tongues = s.n(3, 5, 8);
+        if (tongues == 0) {
+            VfxRibbon tell = new VfxRibbon(List.of(floor, floor.add(0, height, 0)), radius, 10);
+            tell.sprite = VfxTextures.FLAME_WALL;
+            tell.ramp = FLAME;
+            tell.growTicks = 2;
+            s.ctx().add(tell, true);
+            return true;
+        }
         spawn(VfxEmitter.of(age -> {
-            for (int i = 0; i < s.n(3, 5, 8); i++) {
+            for (int i = 0; i < tongues; i++) {
                 Vec3 d = flat(s).scale(radius * 0.7 * s.rand());
-                VfxParticle p = particle(s, floor.add(d), VfxTextures.FIRE_CORE, FLAME, true, 0.35f + radius * 0.14f, 14);
+                boolean core = i == 0;
+                VfxParticle p = particle(s, floor.add(d), core ? VfxTextures.FIRE_CORE : VfxTextures.FLAME_LICK,
+                        FLAME, core, 0.32f + radius * 0.14f, 14);
+                p.stretch = core ? 0.05f : 0.14f;
+                p.alpha = core ? 0.72f : 0.92f;
                 p.vy = height / 11.0 * (0.8 + 0.3 * s.rand());
                 p.drag = 0.95;
                 p.turbulence = 0.012;
@@ -109,7 +125,7 @@ final class FireStyle extends ElementStyle {
             return age < 10;
         }));
         later(9, () -> mushroom(s, floor.add(0, height, 0), radius));
-        return false;
+        return true;
     }
 
     /** Flame tongues round a white-hot core, embers that bounce. */

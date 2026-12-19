@@ -1,11 +1,14 @@
 package com.runemagic.client.vfx.style;
 
 import com.runemagic.client.vfx.FxContext;
+import com.runemagic.client.vfx.VfxMesh;
 import com.runemagic.client.vfx.VfxParticle;
+import com.runemagic.client.vfx.VfxRibbon;
 import com.runemagic.client.vfx.VfxSprite;
 import com.runemagic.client.vfx.VfxTextures;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /** Heave and drop: a dip first, slow mass, a hard fall; everything bounces. */
@@ -94,7 +97,7 @@ final class EarthStyle extends ElementStyle {
                 Vec3 g = FxContext.ground(at, 4);
                 if (g == null) return;
                 slab(s, g, 0.3f);
-                ground(s, g, VfxTextures.CRACK_WEB, 0xE0BC80, Math.max(0.7f, width), s.linger() * 3, true, 0.65f);
+                ground(s, g, VfxTextures.CRACK_WEB, 0xE0BC80, Math.max(0.7f, width), s.linger() * 3, false, 0.95f);
             });
         }
     }
@@ -134,7 +137,7 @@ final class EarthStyle extends ElementStyle {
                 }
             });
         }
-        ground(s, c, VfxTextures.CRACK_WEB, 0xE0BC80, (float) r, s.linger() * 3, true, 0.65f);
+        ground(s, c, VfxTextures.CRACK_WEB, 0xE0BC80, (float) r, s.linger() * 3, false, 0.95f);
     }
 
     /** A stone skipping from victim to victim. */
@@ -165,20 +168,45 @@ final class EarthStyle extends ElementStyle {
     /** Hex basalt segments stacking. */
     @Override
     public boolean pillar(Spell s, Vec3 floor, float radius, float height) {
-        int segments = (int) Math.max(3, Math.min(10, height / 1.2));
-        double each = height / segments;
+        // The small tier has no mesh quads. Six upright faces per course still fit its ribbon pool.
+        if (s.ctx().beauty <= 0) {
+            VfxRibbon tell = new VfxRibbon(List.of(floor, floor.add(0, height, 0)), radius, 12);
+            tell.tiled(VfxTextures.BASALT_SEGMENT, 0.7f, 0);
+            tell.additive = false;
+            tell.growTicks = 2;
+            s.ctx().add(tell, true);
+            return true;
+        }
+        int segments = Math.clamp((int) (height / 1.2), 3, s.scale() == 0 ? 6 : 10);
+        float each = height / segments;
         for (int i = 0; i < segments; i++) {
             Vec3 base = floor.add(0, i * each, 0);
+            float width = radius * (0.8f - 0.24f * i / segments);
             later(i, () -> {
-                var m = new com.runemagic.client.vfx.VfxMesh(com.runemagic.client.vfx.VfxMesh.Shape.CYLINDER, base, radius * 0.8f,
-                        VfxTextures.BASALT_SEGMENT, 30, 6, 1, 0);
-                m.height = (float) each * 0.92f;
-                m.additive = false;
-                m.alpha = 0.97f;
-                m.rim = 0.1f;
-                m.uRepeat = 3;
-                s.ctx().add(m, false);
-                dust(s, base, radius, 1);
+                if (s.scale() == 0) {
+                    var rim = new ArrayList<Vec3>(7);
+                    for (int k = 0; k < 6; k++) {
+                        double a = k * Math.PI / 3;
+                        rim.add(base.add(Math.cos(a) * width, each * 0.48, Math.sin(a) * width));
+                    }
+                    rim.add(rim.getFirst());
+                    VfxRibbon layer = new VfxRibbon(rim, each * 0.93f, 22);
+                    layer.facing = VfxRibbon.Facing.VERTICAL;
+                    layer.sprite = VfxTextures.BASALT_SEGMENT;
+                    layer.additive = false;
+                    layer.fadeTicks = 7;
+                    s.ctx().add(layer, false);
+                } else {
+                    VfxMesh m = new VfxMesh(VfxMesh.Shape.CYLINDER, base, width,
+                            VfxTextures.BASALT_SEGMENT, 28, 6, 1, 0);
+                    m.height = each * 0.93f;
+                    m.additive = false;
+                    m.alpha = 0.97f;
+                    m.rim = 0.1f;
+                    m.uRepeat = 3;
+                    s.ctx().add(m, false);
+                }
+                dust(s, base, width, 1);
             });
         }
         for (int i = 0; i < s.n(8, 14, 24); i++) {
@@ -209,7 +237,7 @@ final class EarthStyle extends ElementStyle {
 
     @Override
     public void residue(Spell s, Vec3 ground, float radius) {
-        ground(s, ground, VfxTextures.CRACK_WEB, 0xE0BC80, radius, s.linger() * 3, true, 0.65f);
+        ground(s, ground, VfxTextures.CRACK_WEB, 0xE0BC80, radius, s.linger() * 3, false, 0.95f);
         dust(s, ground, radius, s.n(2, 3, 6));
         for (int i = 0; i < s.n(3, 6, 10); i++) {
             rock(s, ground.add(flat(s).scale(radius * s.rand())).add(0, 0.1, 0), flat(s).scale(0.05), 0.09f, s.linger(), ground.y);

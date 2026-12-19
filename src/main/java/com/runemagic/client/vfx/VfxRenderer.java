@@ -150,9 +150,18 @@ public final class VfxRenderer {
             tellDecals.add(d);
             return;
         }
+        if (d.trace != null) {
+            // Refresh a repeated hit at the same spot instead of darkening it on every pulse.
+            var group = d.spectacle ? spectacleDecals : decals;
+            group.removeIf(old -> old.trace != null && old.trace.samePattern(d.trace) && old.rgb == d.rgb
+                    && Math.abs(old.halfSize - d.halfSize) < 0.125 && old.centre.distanceToSqr(d.centre) < 0.04);
+        }
         if (d.spectacle) {
             if (spectacleDecals.size() >= MAX_SPECTACLE_DECALS) spectacleDecals.remove(0);
-            spectacleDecals.add(d);
+            // the cracks stay on top of the seals and stains a set piece lays over them
+            int at = spectacleDecals.size();
+            while (d.trace == null && at > 0 && spectacleDecals.get(at - 1).trace != null) at--;
+            spectacleDecals.add(at, d);
             return;
         }
         if (decals.size() >= MAX_DECALS) decals.remove(0);
@@ -169,9 +178,19 @@ public final class VfxRenderer {
         ribbons.add(r);
     }
 
+    /** Optional details can fall back to ribbons instead of displacing another spell's model. */
+    public static boolean hasSculptRoom() {
+        return sculpts.size() < MAX_SCULPTS;
+    }
+
     public static void add(VfxSculpt s) {
         if (sculpts.size() >= MAX_SCULPTS) sculpts.remove(0);
         sculpts.add(s);
+    }
+
+    /** Optional geometry should leave the existing meshes in place. */
+    public static boolean hasMeshRoom() {
+        return meshes.size() < MAX_MESHES;
     }
 
     public static void add(VfxMesh m) {
@@ -329,6 +348,7 @@ public final class VfxRenderer {
             float x = (float) (lerp(partial, p.px, p.x) - cam.x);
             float y = (float) (lerp(partial, p.py, p.y) - cam.y);
             float z = (float) (lerp(partial, p.pz, p.z) - cam.z);
+            if (p.flash) a *= FxMath.flashGain(x * x + y * y + z * z, size);
             int lightCoords = p.emissive ? LightTexture.FULL_BRIGHT
                     : LevelRenderer.getLightColor(mc.level, BlockPos.containing(p.x, p.y, p.z));
             q.set(camera.rotation());
@@ -380,11 +400,16 @@ public final class VfxRenderer {
             float time = d.age + (d.tell ? real : decor);
             float a = d.alphaAt(time);
             if (a <= 0.003f) continue;
-            bind(mc, d.sprite);
+            bind(mc, d.trace == null ? d.sprite : VfxTextures.WHITE);
             BufferBuilder b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
             int frame = d.frameAt();
             float v0 = d.sprite.v0(frame), v1 = d.sprite.v1(frame);
             int r = (d.rgb >> 16) & 255, g = (d.rgb >> 8) & 255, bl = d.rgb & 255, al = (int) (Math.min(1, a) * 255);
+            if (d.trace != null) {
+                drawTrace(b, cam, d, time, a);
+                upload(b);
+                continue;
+            }
             if (d.tiles != null) {
                 drawTiles(b, cam, d, time, v0, v1, r, g, bl, a);
                 upload(b);
@@ -403,6 +428,41 @@ public final class VfxRenderer {
             corner(b, o.subtract(ru).add(rv), 0, v0, r, g, bl, al);
             upload(b);
         }
+    }
+
+    /** The dark lip outlasts the live vein. Cool the small branches from their ends first. */
+    private static void drawTrace(BufferBuilder b, Vec3 cam, VfxDecal d, float time, float alpha) {
+        boolean line = d.trace.kind == GroundTrace.Kind.FURROW;
+        boolean chip = d.trace.kind == GroundTrace.Kind.CHIP;
+        double reach = d.popTicks == 0 ? 1 : FxMath.burst(Math.min(1, time / d.popTicks));
+        double t = time / Math.max(1, d.popTicks + d.holdTicks + d.fadeTicks);
+        int base = line ? 0x180C22 : 0x321D13;
+        for (GroundTrace.Strip p : d.trace.strips) {
+            if (reach <= p.start()) continue;
+            double f = Math.min(1, (reach - p.start()) / (p.end() - p.start()));
+            Vec3 a = new Vec3(p.a().x() - cam.x, p.y() - cam.y, p.a().z() - cam.z);
+            Vec3 tip = new Vec3(p.b().x() - cam.x, p.y() - cam.y, p.b().z() - cam.z);
+            Vec3 side = new Vec3(p.side().x(), 0, p.side().z());
+            Vec3 end = f >= 1 ? tip : a.lerp(tip, f);
+            Vec3 left = side.scale(p.startWidth());
+            Vec3 right = side.scale(p.startWidth() + f * (p.endWidth() - p.startWidth()));
+            double heat = FxMath.clamp01(1.55 - t * 1.7 - (line ? 0.05 : p.start() * 0.35)) * p.heat();
+            int lip = SculptGeom.mix(base, d.rgb, chip ? heat : (line ? 0.32 : 0.12) * heat);
+            strip(b, a, end, left, right, lip, (int) (alpha * (chip ? 225 : 212)));
+            if (!chip && heat > 0.04) {
+                double k = (line ? 0.42 : 0.5) * (0.65 + 0.35 * heat);
+                int inner = line ? p.heat() > 0.72 ? d.traceAccent : d.rgb : SculptGeom.mix(d.rgb, 0xFFFFFF, 0.4 * heat * (1 - p.start()));
+                strip(b, a, end, left.scale(k), right.scale(k), inner, (int) (alpha * (line ? heat : Math.min(1, heat * 1.8)) * 235));
+            }
+        }
+    }
+
+    private static void strip(BufferBuilder b, Vec3 a, Vec3 end, Vec3 left, Vec3 right, int rgb, int alpha) {
+        int r = (rgb >> 16) & 255, g = (rgb >> 8) & 255, bl = rgb & 255;
+        corner(b, a.subtract(left), 0, 0, r, g, bl, alpha);
+        corner(b, end.subtract(right), 0, 1, r, g, bl, alpha);
+        corner(b, end.add(right), 1, 1, r, g, bl, alpha);
+        corner(b, a.add(left), 1, 0, r, g, bl, alpha);
     }
 
     /** A terrain decal: each tile shows its part of the square, which grows with the decal's curve from the middle. */
