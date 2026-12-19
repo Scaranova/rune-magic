@@ -173,7 +173,8 @@ public final class FxContext {
         if (!tell) {
             if (beauty <= 0) return false;
             if (d.sprite == VfxTextures.CRACK_WEB) {
-                int limit = Math.min(Math.min(d.traceLimit, scale == 0 ? 9 : 18), pools.decalRoom());
+                int limit = pools.chipStrips(Math.min(d.traceLimit, scale == 0 ? 9 : 18));
+                if (limit == 0) return false;
                 d.trace = new GroundTrace(GroundTrace.Kind.CHIP, limit, surface(d.centre.y));
                 d.trace.fracture(seed, new GroundTrace.Point(d.centre.x, d.centre.z), d.halfSize);
                 // Small cracks cool into the surface, even where several impacts overlap.

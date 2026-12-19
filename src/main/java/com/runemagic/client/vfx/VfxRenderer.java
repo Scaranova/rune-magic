@@ -448,11 +448,11 @@ public final class VfxRenderer {
             Vec3 right = side.scale(p.startWidth() + f * (p.endWidth() - p.startWidth()));
             double heat = FxMath.clamp01(1.55 - t * 1.7 - (line ? 0.05 : p.start() * 0.35)) * p.heat();
             int lip = SculptGeom.mix(base, d.rgb, chip ? heat : (line ? 0.32 : 0.12) * heat);
-            strip(b, a, end, left, right, lip, (int) (alpha * (chip ? 185 : 212)));
+            strip(b, a, end, left, right, lip, (int) (alpha * (chip ? 225 : 212)));
             if (!chip && heat > 0.04) {
                 double k = (line ? 0.42 : 0.5) * (0.65 + 0.35 * heat);
                 int inner = line ? p.heat() > 0.72 ? d.traceAccent : d.rgb : SculptGeom.mix(d.rgb, 0xFFFFFF, 0.4 * heat * (1 - p.start()));
-                strip(b, a, end, left.scale(k), right.scale(k), inner, (int) (alpha * (line ? heat : Math.min(1, heat * 1.5)) * 235));
+                strip(b, a, end, left.scale(k), right.scale(k), inner, (int) (alpha * (line ? heat : Math.min(1, heat * 1.8)) * 235));
             }
         }
     }

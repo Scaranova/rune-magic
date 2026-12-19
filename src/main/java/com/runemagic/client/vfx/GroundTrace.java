@@ -88,14 +88,14 @@ final class GroundTrace {
     void fracture(int seed, Point at, double radius) {
         Random random = new Random(seed ^ 0xC4AC ^ (31L * Math.round(at.x * 8) + Math.round(at.z * 8)));
         boolean large = kind == Kind.FRACTURE;
-        int n = large ? 6 : Math.clamp(limit / 3, 2, 5);
+        int n = large ? 6 : Math.clamp(limit / 2, 2, 5);
         int steps = large ? limit < 60 ? 5 : 7 : Math.clamp(limit / n, 2, 4);
         double turn = random.nextDouble() * Math.PI * 2;
         List<Cut> cuts = new ArrayList<>();
         for (int i = 0; i < n; i++) {
             double angle = turn + (i + random.nextDouble() * 0.55) * Math.PI * 2 / n;
             double len = radius * (0.46 + 0.48 * random.nextDouble()) / steps;
-            double root = (large ? 0.26 : Math.min(0.15, radius * 0.07)) * (0.75 + 0.5 * random.nextDouble());
+            double root = (large ? 0.38 : Math.min(0.2, radius * 0.09)) * (0.75 + 0.5 * random.nextDouble());
             Point p = at;
             double width = root;
             for (int j = 0; j < steps; j++) {

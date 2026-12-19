@@ -97,7 +97,7 @@ final class EarthStyle extends ElementStyle {
                 Vec3 g = FxContext.ground(at, 4);
                 if (g == null) return;
                 slab(s, g, 0.3f);
-                ground(s, g, VfxTextures.CRACK_WEB, 0xE0BC80, Math.max(0.7f, width), s.linger() * 3, true, 0.65f);
+                ground(s, g, VfxTextures.CRACK_WEB, 0xE0BC80, Math.max(0.7f, width), s.linger() * 3, false, 0.95f);
             });
         }
     }
@@ -137,7 +137,7 @@ final class EarthStyle extends ElementStyle {
                 }
             });
         }
-        ground(s, c, VfxTextures.CRACK_WEB, 0xE0BC80, (float) r, s.linger() * 3, true, 0.65f);
+        ground(s, c, VfxTextures.CRACK_WEB, 0xE0BC80, (float) r, s.linger() * 3, false, 0.95f);
     }
 
     /** A stone skipping from victim to victim. */
@@ -237,7 +237,7 @@ final class EarthStyle extends ElementStyle {
 
     @Override
     public void residue(Spell s, Vec3 ground, float radius) {
-        ground(s, ground, VfxTextures.CRACK_WEB, 0xE0BC80, radius, s.linger() * 3, true, 0.65f);
+        ground(s, ground, VfxTextures.CRACK_WEB, 0xE0BC80, radius, s.linger() * 3, false, 0.95f);
         dust(s, ground, radius, s.n(2, 3, 6));
         for (int i = 0; i < s.n(3, 6, 10); i++) {
             rock(s, ground.add(flat(s).scale(radius * s.rand())).add(0, 0.1, 0), flat(s).scale(0.05), 0.09f, s.linger(), ground.y);

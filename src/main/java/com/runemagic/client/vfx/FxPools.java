@@ -11,6 +11,7 @@ public final class FxPools {
     private static final int[] MESH_QUADS = {0, 96, 300, 1500};
 
     private int ribbons, decals, meshes;
+    private boolean cracked;
 
     public FxPools(int tier) {
         int t = Math.max(0, Math.min(3, tier));
@@ -23,8 +24,15 @@ public final class FxPools {
         return ribbons;
     }
 
-    int decalRoom() {
-        return decals;
+    /**
+     * Strips a small ground crack may use, at most {@code limit}; 0 = leave it out. A later crack on the same spot replaces the
+     * one before, so with little room left the first one stays rather than shrink to a stub.
+     */
+    int chipStrips(int limit) {
+        int room = Math.min(limit, decals);
+        if (cracked && room < Math.min(limit, 6)) return 0;
+        cracked = true;
+        return room;
     }
 
     /** The cut replaces both ribbons and scorch tiles. Leave space for the two airborne coils. */
