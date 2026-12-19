@@ -53,11 +53,10 @@ public final class FxGeom {
     }
 
     /** The wires meet at both terminals, even on a short bounce or a vertical Zenith strike. */
-    static List<Vec3> winding(Vec3 from, Vec3 to, double phase) {
+    static List<Vec3> winding(Vec3 from, Vec3 to, double phase, int steps) {
         double length = from.distanceTo(to);
         ShapeFx.Frame f = ShapeFx.Frame.of(to.subtract(from));
-        int steps = FxMath.windingSteps(length);
-        double turns = Math.min(3, length / 6);
+        double turns = Math.min(Math.min(3, length / 6), steps / 5.0);
         List<Vec3> points = new ArrayList<>(steps + 1);
         points.add(from);
         for (int i = 1; i < steps; i++) {

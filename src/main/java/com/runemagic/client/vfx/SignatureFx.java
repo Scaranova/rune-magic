@@ -153,16 +153,17 @@ final class SignatureFx {
     private static void lance(FxContext ctx, Vec3 from, Vec3 to, int rgb, double rpm, boolean cw) {
         Vec3 dir = to.subtract(from).normalize();
         double spin = Math.toRadians(FxMath.glyphDegPerSecond(rpm) / 20) * (cw ? 1 : -1);
-        for (int i = 0; i < 2; i++) {
+        int steps = FxMath.windingSteps(from.distanceTo(to), ctx.pools.ribbonRoom());
+        for (int i = 0; i < 2 && steps > 0; i++) {
             double phase = Math.PI * i;
-            VfxRibbon wire = new VfxRibbon(FxGeom.winding(from, to, phase), 0.12f, 14);
-            wire.ramp = new int[]{FxLook.STORM[2], FxLook.STORM[3]};
+            VfxRibbon wire = new VfxRibbon(FxGeom.winding(from, to, phase, steps), 0.14f, 16);
+            wire.ramp = new int[]{FxLook.STORM[1], FxLook.STORM[2], FxLook.STORM[2]};
             wire.additive = false;
-            wire.taper(1, 0.3f);
+            wire.taper(1, 0.6f);
             wire.flicker = true;
             wire.growTicks = 2;
             wire.fadeTicks = 6;
-            wire.onTick = r -> r.points = FxGeom.winding(from, to, phase + r.age * spin);
+            wire.onTick = r -> r.points = FxGeom.winding(from, to, phase + r.age * spin, steps);
             ctx.add(wire, false);
         }
         for (int i = 0; i < 3; i++) {
@@ -193,9 +194,9 @@ final class SignatureFx {
             right.add(mid.add(off));
         }
         for (List<Vec3> track : List.of(left, right)) {
-            VfxRibbon wire = new VfxRibbon(track, 0.14f, 18);
+            VfxRibbon wire = new VfxRibbon(track, 0.2f, 22);
             wire.sprite = VfxTextures.BEAM_CORE;
-            wire.ramp = new int[]{rgb, FxLook.STORM[3]};
+            wire.ramp = new int[]{0xFFFFFF, rgb, rgb};
             wire.additive = false;
             wire.growTicks = 2;
             wire.fadeTicks = 9;
@@ -203,7 +204,7 @@ final class SignatureFx {
         }
         for (int i = 1; i < spans; i++) {
             Vec3 nose = left.get(i).lerp(right.get(i), 0.5).add(dir.scale(Math.min(0.4, len / spans * 0.4)));
-            VfxRibbon brace = new VfxRibbon(List.of(left.get(i), nose, right.get(i)), 0.1f, 7 + i / 2);
+            VfxRibbon brace = new VfxRibbon(List.of(left.get(i), nose, right.get(i)), 0.16f, 14 + i / 2);
             brace.ramp = new int[]{0xFFE9A3, BRASS, 0xB3802F};
             brace.additive = false;
             brace.growTicks = 2;

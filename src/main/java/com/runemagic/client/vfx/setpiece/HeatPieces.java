@@ -1,5 +1,6 @@
 package com.runemagic.client.vfx.setpiece;
 
+import com.runemagic.client.vfx.FxClient;
 import com.runemagic.client.vfx.VfxMesh;
 import com.runemagic.client.vfx.VfxTextures;
 import net.minecraft.world.phys.Vec3;
@@ -115,7 +116,7 @@ final class HeatPieces {
                         s.gear(c.add(0, 0.1, 0), UP, 4, 60, rgb[i], 3, i % 2 == 0 ? 5 : -5);
                         int colour = rgb[i];
                         s.later(5, () -> {
-                            s.flash(c.add(0, 1.5, 0), 4.5, colour, 0.55, 6);
+                            if (FxClient.flashesOn()) s.flash(c.add(0, 1.5, 0), 4.5, colour, 0.55, 6);
                             s.wave(c, 8, colour, 12, 0);
                         });
                     }

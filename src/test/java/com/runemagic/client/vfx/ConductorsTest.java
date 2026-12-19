@@ -18,11 +18,15 @@ class ConductorsTest {
     }
 
     @Test
-    void bothWiresFitTheSmallPoolAtAnyRange() {
+    void everyLegOfARicochetKeepsItsWires() {
         for (double length : new double[]{0.5, 6, 12, 25, 80}) {
-            int steps = FxMath.windingSteps(length);
-            assertTrue(steps >= 6);
-            assertTrue(new FxPools(0).takeRibbon(steps * 2 + 8));
+            FxPools pool = new FxPools(0);
+            for (int leg = 0; leg < 3; leg++) {
+                int steps = FxMath.windingSteps(length, pool.ribbonRoom());
+                assertTrue(steps >= 4, "leg " + leg + " of " + length);
+                assertTrue(pool.takeRibbon(steps) && pool.takeRibbon(steps));
+            }
         }
+        assertEquals(0, FxMath.windingSteps(12, 7));
     }
 }

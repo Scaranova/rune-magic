@@ -3,6 +3,8 @@ package com.runemagic.client.vfx;
 import com.runemagic.client.vfx.GroundTrace.Point;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class GroundTraceTest {
@@ -77,10 +79,36 @@ class GroundTraceTest {
         var b = new Point(0.5, 21.5);
         cut.furrow(7, a, b, 2);
         assertEquals(a, cut.strips.getFirst().a());
-        assertEquals(b, cut.strips.getLast().b());
-        assertTrue(cut.strips.getLast().endWidth() < 0.02);
+        // the side fractures come after the main cut in the list
+        var last = cut.strips.stream().filter(p -> p.b().equals(b)).findFirst().orElseThrow();
+        assertTrue(last.endWidth() < 0.02);
         var voidCut = new GroundTrace(GroundTrace.Kind.FURROW, 48, (x, z) -> Double.NaN);
         voidCut.furrow(7, a, b, 2);
         assertTrue(voidCut.strips.isEmpty());
+    }
+
+    private static final TileMath.Height HILLS = (x, z) -> Math.floor(4 * Math.sin(x * 0.7) + 4 * Math.sin(z * 0.6));
+
+    @Test
+    void everyArmOfABigCrackShowsWhateverTheBudgetAndGround() {
+        TileMath.Height flat = (x, z) -> 0;
+        Point at = new Point(0.5, 0.5);
+        for (int cap : new int[]{36, 77}) for (TileMath.Height ground : List.of(flat, HILLS)) for (int seed = 0; seed < 200; seed++) {
+            var t = new GroundTrace(GroundTrace.Kind.FRACTURE, cap, ground);
+            t.fracture(seed, at, 16);
+            assertEquals(6, t.strips.stream().filter(s -> s.a().equals(at)).count(), "cap " + cap + ", seed " + seed);
+        }
+    }
+
+    @Test
+    void aFurrowReachesItsEndOverHillsWithTheSmallestBudget() {
+        Point a = new Point(0.5, 0.5), b = new Point(9.5, 11.5);
+        for (int seed = 0; seed < 200; seed++) {
+            var t = new GroundTrace(GroundTrace.Kind.FURROW, 14, HILLS);
+            t.furrow(seed, a, b, 2);
+            assertTrue(t.strips.size() <= 14);
+            assertEquals(a, t.strips.getFirst().a());
+            assertTrue(t.strips.stream().anyMatch(s -> s.b().equals(b)), "seed " + seed);
+        }
     }
 }

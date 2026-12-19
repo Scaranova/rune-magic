@@ -99,7 +99,9 @@ final class FireStyle extends ElementStyle {
     /** A geyser with a rolling cap. */
     @Override
     public boolean pillar(Spell s, Vec3 floor, float radius, float height) {
-        if (s.ctx().beauty <= 0) {
+        // far off or turned down, the tongues round to none: one sheet of flame still shows where it burns
+        int tongues = s.n(3, 5, 8);
+        if (tongues == 0) {
             VfxRibbon tell = new VfxRibbon(List.of(floor, floor.add(0, height, 0)), radius, 10);
             tell.sprite = VfxTextures.FLAME_WALL;
             tell.ramp = FLAME;
@@ -108,7 +110,7 @@ final class FireStyle extends ElementStyle {
             return true;
         }
         spawn(VfxEmitter.of(age -> {
-            for (int i = 0; i < s.n(3, 5, 8); i++) {
+            for (int i = 0; i < tongues; i++) {
                 Vec3 d = flat(s).scale(radius * 0.7 * s.rand());
                 boolean core = i == 0;
                 VfxParticle p = particle(s, floor.add(d), core ? VfxTextures.FIRE_CORE : VfxTextures.FLAME_LICK,

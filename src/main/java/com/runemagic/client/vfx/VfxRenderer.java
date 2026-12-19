@@ -158,7 +158,10 @@ public final class VfxRenderer {
         }
         if (d.spectacle) {
             if (spectacleDecals.size() >= MAX_SPECTACLE_DECALS) spectacleDecals.remove(0);
-            spectacleDecals.add(d);
+            // the cracks stay on top of the seals and stains a set piece lays over them
+            int at = spectacleDecals.size();
+            while (d.trace == null && at > 0 && spectacleDecals.get(at - 1).trace != null) at--;
+            spectacleDecals.add(at, d);
             return;
         }
         if (decals.size() >= MAX_DECALS) decals.remove(0);
@@ -448,8 +451,8 @@ public final class VfxRenderer {
             strip(b, a, end, left, right, lip, (int) (alpha * (chip ? 185 : 212)));
             if (!chip && heat > 0.04) {
                 double k = (line ? 0.42 : 0.5) * (0.65 + 0.35 * heat);
-                int inner = line && p.heat() > 0.72 ? d.traceAccent : d.rgb;
-                strip(b, a, end, left.scale(k), right.scale(k), inner, (int) (alpha * heat * 235));
+                int inner = line ? p.heat() > 0.72 ? d.traceAccent : d.rgb : SculptGeom.mix(d.rgb, 0xFFFFFF, 0.4 * heat * (1 - p.start()));
+                strip(b, a, end, left.scale(k), right.scale(k), inner, (int) (alpha * (line ? heat : Math.min(1, heat * 1.5)) * 235));
             }
         }
     }

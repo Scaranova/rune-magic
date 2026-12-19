@@ -176,6 +176,11 @@ public final class FxMath {
         return Math.clamp((int) Math.ceil(length * 1.5), 6, 20);
     }
 
+    /** Steps of each of the two wires when the cast has {@code room} ribbon segments left: every leg of a ricochet leaves some for the next. 0 = no room. */
+    static int windingSteps(double length, int room) {
+        return room < 8 ? 0 : Math.min(windingSteps(length), Math.max(4, room / 4));
+    }
+
     static double windingRadius(double length, double t) {
         return t <= 0 || t >= 1 ? 0 : 0.38 * Math.min(1, length * 0.3) * Math.sin(Math.PI * t);
     }

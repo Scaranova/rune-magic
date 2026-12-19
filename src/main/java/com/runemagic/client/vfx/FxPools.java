@@ -23,6 +23,10 @@ public final class FxPools {
         return ribbons;
     }
 
+    int decalRoom() {
+        return decals;
+    }
+
     /** The cut replaces both ribbons and scorch tiles. Leave space for the two airborne coils. */
     int furrowStrips() {
         return (decals + Math.max(0, ribbons - 32)) / 2;

@@ -60,7 +60,7 @@ public final class FxClient {
         return ClientConfig.TRANSLUCENT_ONLY.get() || shaderPackActive();
     }
 
-    static boolean flashesOn() {
+    public static boolean flashesOn() {
         return ClientConfig.FLASHES.get();
     }
 
